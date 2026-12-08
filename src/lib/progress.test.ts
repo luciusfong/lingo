@@ -65,6 +65,7 @@ describe("useProgress", () => {
         dialogues: {},
         letters: { correct: 0, total: 0 },
         days: [],
+        review: {},
       });
     }
   });
@@ -78,6 +79,7 @@ describe("useProgress", () => {
     expect(result.current.progress.ko.speak).toEqual({ hello: 92 });
     expect(result.current.progress.ko.days).toEqual(["2026-02-28"]);
     expect(result.current.progress.ko.letters).toEqual({ correct: 0, total: 0 });
+    expect(result.current.progress.ko.review).toEqual({});
     expect(result.current.progress.ru.speak).toEqual({});
   });
 
