@@ -1,6 +1,6 @@
 # Lingo
 
-A small web app for practising **speaking, listening and comprehension** in Korean and Russian at A1 level. It runs entirely in the browser using the Web Speech API: no server, no accounts, progress saved in `localStorage`.
+A small web app for practising **speaking, listening and comprehension** in Korean, Russian and Turkish at A1 level. It runs entirely in the browser using the Web Speech API: no server, no accounts, progress saved in `localStorage`.
 
 ## What's in it
 
@@ -17,7 +17,7 @@ A small web app for practising **speaking, listening and comprehension** in Kore
 ## Browser notes
 
 - **Speech scoring** needs Chrome or Edge (desktop or Android). Other browsers still let you record yourself and compare with the model.
-- **Audio** uses the voices installed on your device. If there's no Korean or Russian voice, the app tells you how to add one (Windows: Settings › Time & language › Language & region › add the language with speech).
+- **Audio** uses the voices installed on your device. If there's no Korean, Russian or Turkish voice, the app tells you how to add one (Windows: Settings › Time & language › Language & region › add the language with speech).
 - The microphone needs HTTPS or `localhost`.
 
 ## Run locally
@@ -52,4 +52,4 @@ cd android && ./gradlew assembleDebug
 
 ## Adding content
 
-All lessons live in `src/data/korean.ts` and `src/data/russian.ts`: phrases, letters and dialogues with questions. To add a language, copy one of those files, fill it in, add its code to `LangCode` in `src/data/types.ts`, register it in `src/data/index.ts`, and add an empty entry for it in `src/lib/progress.ts`.
+All lessons live in `src/data/korean.ts`, `src/data/russian.ts` and `src/data/turkish.ts`: phrases, letters and dialogues with questions. To add a language, copy one of those files, fill it in, add its code to `LangCode` in `src/data/types.ts`, register it in `src/data/index.ts`, and add an empty entry for it in `src/lib/progress.ts`.

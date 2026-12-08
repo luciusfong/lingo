@@ -36,12 +36,12 @@ function load(): Progress {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const p = JSON.parse(raw);
-      return { ko: { ...empty(), ...p.ko }, ru: { ...empty(), ...p.ru } };
+      return { ko: { ...empty(), ...p.ko }, ru: { ...empty(), ...p.ru }, tr: { ...empty(), ...p.tr } };
     }
   } catch {
     /* storage unavailable */
   }
-  return { ko: empty(), ru: empty() };
+  return { ko: empty(), ru: empty(), tr: empty() };
 }
 
 function today(): string {

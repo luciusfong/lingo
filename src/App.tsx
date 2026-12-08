@@ -37,7 +37,7 @@ interface Route {
   guitarTab: GuitarTab;
 }
 
-const isLang = (x: string | null | undefined): x is LangCode => x === "ko" || x === "ru";
+const isLang = (x: string | null | undefined): x is LangCode => x === "ko" || x === "ru" || x === "tr";
 
 function readHash(): Route {
   const [, l, t] = window.location.hash.split("/");
@@ -52,13 +52,19 @@ function readHash(): Route {
 }
 
 function loadVoiceSettings(): Record<LangCode, VoiceSettings> {
+  const defaults: Record<LangCode, VoiceSettings> = {
+    ko: { rate: 0.9, voiceURI: null },
+    ru: { rate: 0.9, voiceURI: null },
+    tr: { rate: 0.9, voiceURI: null },
+  };
   try {
     const raw = localStorage.getItem("lingo.voice");
-    if (raw) return JSON.parse(raw);
+    // Merge so settings saved before a language was added still cover every language.
+    if (raw) return { ...defaults, ...JSON.parse(raw) };
   } catch {
     /* ignore */
   }
-  return { ko: { rate: 0.9, voiceURI: null }, ru: { rate: 0.9, voiceURI: null } };
+  return defaults;
 }
 
 export default function App() {

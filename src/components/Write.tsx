@@ -28,8 +28,9 @@ const MAX_WORD_CELLS = 6;
 
 function letterItems(lang: Language): WriteItem[] {
   return lang.letters.map((l) => {
-    // Russian: practise the capital and the small letter.
-    const cells = lang.code === "ru" ? [l.char, l.char.toLowerCase()] : [l.char];
+    // Alphabets with cases: practise the capital and the small letter.
+    // Locale-aware so Turkish I pairs with ı and İ with i.
+    const cells = lang.code === "ko" ? [l.char] : [l.char, l.char.toLocaleLowerCase(lang.bcp47)];
     return { id: `l:${l.char}`, cells, prompt: l.sound, speak: l.example };
   });
 }
@@ -51,7 +52,9 @@ function wordItems(lang: Language): WriteItem[] {
 }
 
 function guideFont(lang: Language) {
-  return lang.code === "ko" ? `"Noto Sans KR", sans-serif` : `"Golos Text", "Noto Sans", sans-serif`;
+  if (lang.code === "ko") return `"Noto Sans KR", sans-serif`;
+  if (lang.code === "tr") return `"Noto Sans", sans-serif`; // Golos Text has no breve on Ğ
+  return `"Golos Text", "Noto Sans", sans-serif`;
 }
 
 function useLocalFlag(key: string, initial: boolean) {

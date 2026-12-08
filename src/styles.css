@@ -48,6 +48,15 @@ select {
   font-family: var(--script);
 }
 
+/* Golos Text draws Ğ/ğ without the breve, so the Turkish course uses Noto Sans throughout. */
+.lang-tr {
+  --sans: "Noto Sans", system-ui, sans-serif;
+  font-family: var(--sans);
+}
+[lang="tr-TR"] {
+  font-family: "Noto Sans", system-ui, sans-serif;
+}
+
 .app {
   max-width: 1080px;
   margin: 0 auto;
@@ -102,6 +111,7 @@ select {
 .lang-btn {
   border: 0;
   background: transparent;
+  white-space: nowrap;
   padding: 6px 16px;
   border-radius: 999px;
   cursor: pointer;
@@ -1041,5 +1051,16 @@ select {
 @media (max-width: 760px) {
   .write-toggle {
     margin-left: 0;
+  }
+}
+
+/* Four courses in the switch: tighten it on small phones so labels stay on one line. */
+@media (max-width: 440px) {
+  .lang-btn {
+    padding: 6px 8px;
+    font-size: 14px;
+  }
+  .settings-btn {
+    padding: 8px 10px;
   }
 }

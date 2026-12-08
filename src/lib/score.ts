@@ -4,6 +4,8 @@ export function normalize(s: string): string {
   return s
     .toLowerCase()
     .normalize("NFC")
+    // Turkish İ lower-cases to i + a combining dot; drop the dot so it matches a plain i.
+    .replace(/\u0307/g, "")
     .replace(/ё/g, "е")
     .replace(/[\s.,!?;:'"«»“”‘’()\-–—…]/g, "");
 }
