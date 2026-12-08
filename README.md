@@ -6,6 +6,7 @@ A small web app for practising **speaking, listening and comprehension** in Kore
 
 | Tab | What you do |
 | --- | --- |
+| **Review** | Spaced repetition. Phrases that are due, overdue or still weak come back English-first; say them from memory. A clear pass (85%+) moves a phrase further out (1, 3, 7, 14, 30 days); a miss brings it back today. Missed Listen answers and failed Speak attempts also put a phrase back in the queue. |
 | **Speak** | See a phrase set in manuscript-paper cells, hear it (normal or slow), then say it. The recogniser scores you 0–100 and marks which characters it heard. Your own recording plays back next to the model. |
 | **Listen** | Hear a phrase without reading it, then pick its meaning or pick which written phrase you heard. |
 | **Understand** | Short conversations (café, meeting someone, directions) played with two voices. Listen first, reveal the transcript or English only if needed, then answer questions. |
