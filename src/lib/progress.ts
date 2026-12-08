@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import type { LangCode } from "../data/types";
+import type { ReviewState } from "./review";
 
 export interface LangProgress {
   /** Best speaking score per phrase id. */
@@ -10,6 +11,8 @@ export interface LangProgress {
   letters: { correct: number; total: number };
   /** YYYY-MM-DD dates with any practice. */
   days: string[];
+  /** Spaced repetition schedule per phrase id. */
+  review: Record<string, ReviewState>;
 }
 
 export type Progress = Record<LangCode, LangProgress>;
@@ -22,6 +25,7 @@ const empty = (): LangProgress => ({
   dialogues: {},
   letters: { correct: 0, total: 0 },
   days: [],
+  review: {},
 });
 
 function load(): Progress {

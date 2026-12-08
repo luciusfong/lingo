@@ -1,5 +1,6 @@
 import type { Language } from "../data/types";
 import { streak, type LangProgress } from "../lib/progress";
+import { describeDay, dueCount, nextDue } from "../lib/review";
 
 export function ProgressView({ lang, progress, onReset }: { lang: Language; progress: LangProgress; onReset: () => void }) {
   const scores = lang.phrases.map((p) => progress.speak[p.id]);
@@ -8,7 +9,18 @@ export function ProgressView({ lang, progress, onReset }: { lang: Language; prog
   const dialoguesDone = lang.dialogues.filter((d) => progress.dialogues[d.id] === d.questions.length).length;
   const pct = (c: number, t: number) => (t ? `${Math.round((c / t) * 100)}%` : "—");
 
+  const due = dueCount(lang, progress);
+  const upcoming = nextDue(lang, progress);
+  const scheduled = Object.keys(progress.review).length;
+
   const rows: [string, string, string][] = [
+    [
+      "Review",
+      `${due} due`,
+      due === 0 && upcoming
+        ? `next ${describeDay(upcoming.day)}; ${scheduled} phrases on the schedule`
+        : `${scheduled} phrases on the schedule`,
+    ],
     ["Speaking", `${clear} of ${lang.phrases.length}`, `phrases said clearly (85% or more); ${tried} tried`],
     ["Listening", pct(progress.listen.correct, progress.listen.total), `of ${progress.listen.total} phrases understood`],
     ["Comprehension", `${dialoguesDone} of ${lang.dialogues.length}`, "conversations fully understood"],
