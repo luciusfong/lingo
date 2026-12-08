@@ -29,6 +29,64 @@ export const korean: Language = {
     { id: "ko-slow", theme: "When you're stuck", text: "천천히 말해 주세요", roman: "cheoncheonhi malhae juseyo", meaning: "Please speak slowly" },
     { id: "ko-dunno", theme: "When you're stuck", text: "이해 못 했어요", roman: "ihae mot haesseoyo", meaning: "I didn't understand" },
     { id: "ko-again", theme: "When you're stuck", text: "다시 한번 말해 주세요", roman: "dasi hanbeon malhae juseyo", meaning: "Please say it again" },
+    { id: "ko-whatmean", theme: "When you're stuck", text: "무슨 뜻이에요?", roman: "museun tteusieyo?", meaning: "What does it mean?" },
+    { id: "ko-howsay", theme: "When you're stuck", text: "한국어로 뭐예요?", roman: "hangugeoro mwoyeyo?", meaning: "What is it in Korean?", note: "Point at something and ask." },
+    { id: "ko-write", theme: "When you're stuck", text: "써 주세요", roman: "sseo juseyo", meaning: "Please write it down" },
+    { id: "ko-help", theme: "When you're stuck", text: "도와주세요", roman: "dowajuseyo", meaning: "Please help me" },
+
+    // Greetings (more)
+    { id: "ko-hi", theme: "Greetings", text: "안녕", roman: "annyeong", meaning: "Hi / Bye (casual)", note: "Only with friends or people younger than you." },
+    { id: "ko-thanks-soft", theme: "Greetings", text: "고마워요", roman: "gomawoyo", meaning: "Thanks", note: "Polite but warmer than 감사합니다." },
+    { id: "ko-welcome", theme: "Greetings", text: "천만에요", roman: "cheonmaneyo", meaning: "You're welcome" },
+    { id: "ko-excuse", theme: "Greetings", text: "실례합니다", roman: "sillyehamnida", meaning: "Excuse me", note: "To get someone's attention politely." },
+    { id: "ko-bye-stay", theme: "Greetings", text: "안녕히 계세요", roman: "annyeonghi gyeseyo", meaning: "Goodbye (when you leave)", note: "Said to the person who is staying." },
+    { id: "ko-tomorrow", theme: "Greetings", text: "내일 봐요", roman: "naeil bwayo", meaning: "See you tomorrow" },
+
+    // About me (more)
+    { id: "ko-malaysian", theme: "About me", text: "저는 말레이시아 사람이에요", roman: "jeoneun malleisia saramieyo", meaning: "I'm Malaysian" },
+    { id: "ko-live", theme: "About me", text: "쿠알라룸푸르에 살아요", roman: "kuallarumpureu-e sarayo", meaning: "I live in Kuala Lumpur" }, // GUESS: city
+    { id: "ko-learning", theme: "About me", text: "한국어를 공부해요", roman: "hangugeoreul gongbuhaeyo", meaning: "I'm studying Korean" },
+    { id: "ko-alittle", theme: "About me", text: "한국어를 조금 해요", roman: "hangugeoreul jogeum haeyo", meaning: "I speak a little Korean" },
+    { id: "ko-english", theme: "About me", text: "영어 할 수 있어요?", roman: "yeongeo hal su isseoyo?", meaning: "Can you speak English?" },
+    { id: "ko-firsttime", theme: "About me", text: "한국은 처음이에요", roman: "hangugeun cheoeumieyo", meaning: "It's my first time in Korea" }, // GUESS: first visit
+
+    // Work
+    { id: "ko-whatjob", theme: "Work", text: "무슨 일 하세요?", roman: "museun il haseyo?", meaning: "What do you do (for work)?" },
+    { id: "ko-company", theme: "Work", text: "회사에서 일해요", roman: "hoesa-eseo ilhaeyo", meaning: "I work at a company" },
+    { id: "ko-software", theme: "Work", text: "소프트웨어 엔지니어예요", roman: "sopeuteuweeo enjinieoyeyo", meaning: "I'm a software engineer" }, // GUESS: kind of engineer
+    { id: "ko-busy", theme: "Work", text: "요즘 바빠요", roman: "yojeum bappayo", meaning: "I'm busy these days" },
+    { id: "ko-meeting", theme: "Work", text: "회의가 있어요", roman: "hoeuiga isseoyo", meaning: "I have a meeting" },
+
+    // Time and numbers
+    { id: "ko-time", theme: "Time and numbers", text: "지금 몇 시예요?", roman: "jigeum myeot siyeyo?", meaning: "What time is it now?" },
+    { id: "ko-free", theme: "Time and numbers", text: "오늘 시간 있어요?", roman: "oneul sigan isseoyo?", meaning: "Are you free today?" },
+    { id: "ko-count", theme: "Time and numbers", text: "하나, 둘, 셋", roman: "hana, dul, set", meaning: "One, two, three", note: "Native Korean numbers, for counting things and people." },
+    { id: "ko-oneperson", theme: "Time and numbers", text: "한 명이요", roman: "han myeongiyo", meaning: "One person", note: "Answer when a restaurant asks how many." },
+
+    // Out and about (more)
+    { id: "ko-taxi", theme: "Out and about", text: "여기로 가 주세요", roman: "yeogiro ga juseyo", meaning: "Please take me here", note: "Show the taxi driver the address." },
+    { id: "ko-straight", theme: "Out and about", text: "쭉 가세요", roman: "jjuk gaseyo", meaning: "Go straight ahead" },
+    { id: "ko-far", theme: "Out and about", text: "멀어요?", roman: "meoreoyo?", meaning: "Is it far?" },
+
+    // Food (more)
+    { id: "ko-menu", theme: "Food", text: "메뉴 주세요", roman: "menyu juseyo", meaning: "The menu, please" },
+    { id: "ko-thisone", theme: "Food", text: "이거 주세요", roman: "igeo juseyo", meaning: "This one, please", note: "Point at the menu. Works in shops too." },
+    { id: "ko-spicy", theme: "Food", text: "매워요?", roman: "maewoyo?", meaning: "Is it spicy?" },
+    { id: "ko-likespicy", theme: "Food", text: "매운 거 좋아해요", roman: "maeun geo joahaeyo", meaning: "I like spicy food" }, // GUESS: taste
+    { id: "ko-hungry", theme: "Food", text: "배고파요", roman: "baegopayo", meaning: "I'm hungry" },
+    { id: "ko-bill", theme: "Food", text: "계산해 주세요", roman: "gyesanhae juseyo", meaning: "The bill, please" },
+    { id: "ko-togo", theme: "Food", text: "포장해 주세요", roman: "pojanghae juseyo", meaning: "To take away, please", note: "Like 'bungkus' back home." },
+
+    // Shopping
+    { id: "ko-card", theme: "Shopping", text: "카드 돼요?", roman: "kadeu dwaeyo?", meaning: "Can I pay by card?" },
+    { id: "ko-expensive", theme: "Shopping", text: "너무 비싸요", roman: "neomu bissayo", meaning: "It's too expensive" },
+    { id: "ko-looking", theme: "Shopping", text: "그냥 구경할게요", roman: "geunyang gugyeonghalgeyo", meaning: "I'm just looking" },
+    { id: "ko-receipt", theme: "Shopping", text: "영수증 주세요", roman: "yeongsujeung juseyo", meaning: "Receipt, please" },
+
+    // Feelings and weather
+    { id: "ko-cold", theme: "Feelings and weather", text: "추워요", roman: "chuwoyo", meaning: "It's cold / I'm cold", note: "Coming from Malaysia, you'll say this a lot in winter." },
+    { id: "ko-hot", theme: "Feelings and weather", text: "더워요", roman: "deowoyo", meaning: "It's hot / I'm hot" },
+    { id: "ko-good", theme: "Feelings and weather", text: "좋아요", roman: "joayo", meaning: "Good / Sounds good" },
   ],
   letters: [
     { group: "Basic consonants", char: "ㄱ", sound: "g / k", example: "가" },
@@ -108,6 +166,100 @@ export const korean: Language = {
       questions: [
         { q: "Where is the station?", options: ["Next to the bank", "Behind the café", "Across the river", "Inside the mall"], answer: 0 },
         { q: "How far is it?", options: ["Fifteen minutes by bus", "Five minutes on foot", "Very far", "One minute by car"], answer: 1 },
+      ],
+    },
+    {
+      id: "ko-restaurant",
+      title: "Dinner for one",
+      setting: "A small restaurant in Seoul",
+      lines: [
+        { speaker: "Staff", text: "어서 오세요. 몇 분이세요?", meaning: "Welcome. How many people?" },
+        { speaker: "Lucius", text: "한 명이요. 메뉴 주세요.", meaning: "Just one. The menu, please." },
+        { speaker: "Staff", text: "여기 있어요.", meaning: "Here you are." },
+        { speaker: "Lucius", text: "이거 매워요?", meaning: "Is this spicy?" },
+        { speaker: "Staff", text: "네, 조금 매워요.", meaning: "Yes, a little spicy." },
+        { speaker: "Lucius", text: "괜찮아요. 매운 거 좋아해요. 이거 주세요.", meaning: "That's fine. I like spicy food. This one, please." },
+        { speaker: "Lucius", text: "계산해 주세요. 카드 돼요?", meaning: "The bill, please. Can I pay by card?" },
+        { speaker: "Staff", text: "네, 돼요.", meaning: "Yes, you can." },
+      ],
+      questions: [
+        { q: "How many people are eating?", options: ["One", "Two", "Three", "Four"], answer: 0 },
+        { q: "How spicy is the dish?", options: ["Very spicy", "A little spicy", "Not spicy at all", "He doesn't ask"], answer: 1 },
+        { q: "How does Lucius pay?", options: ["Cash", "By card", "By phone", "His friend pays"], answer: 1 },
+      ],
+    },
+    {
+      id: "ko-work",
+      title: "Talking about work",
+      setting: "A tech meetup in Seoul",
+      lines: [
+        { speaker: "Jihun", text: "무슨 일 하세요?", meaning: "What do you do?" },
+        { speaker: "Lucius", text: "저는 엔지니어예요. 회사에서 일해요.", meaning: "I'm an engineer. I work at a company." },
+        { speaker: "Jihun", text: "아, 그래요? 회사가 어디에 있어요?", meaning: "Oh, really? Where is your company?" },
+        { speaker: "Lucius", text: "쿠알라룸푸르에 있어요.", meaning: "It's in Kuala Lumpur." },
+        { speaker: "Jihun", text: "요즘 바빠요?", meaning: "Are you busy these days?" },
+        { speaker: "Lucius", text: "네, 너무 바빠요. 회의가 많아요.", meaning: "Yes, very busy. There are lots of meetings." },
+        { speaker: "Jihun", text: "저도요!", meaning: "Me too!" },
+      ],
+      questions: [
+        { q: "Where is Lucius's company?", options: ["Seoul", "Kuala Lumpur", "Penang", "Busan"], answer: 1 },
+        { q: "Why is Lucius busy?", options: ["Lots of meetings", "Korean lessons", "Travelling", "A new job"], answer: 0 },
+        { q: "What does 저도요 mean?", options: ["Me too", "Really?", "Not me", "See you"], answer: 0 },
+      ],
+    },
+    {
+      id: "ko-taxi-ride",
+      title: "Taking a taxi",
+      setting: "A taxi in Seoul",
+      lines: [
+        { speaker: "Driver", text: "어디로 가세요?", meaning: "Where are you going?" },
+        { speaker: "Lucius", text: "명동역으로 가 주세요.", meaning: "To Myeongdong station, please." },
+        { speaker: "Driver", text: "네. 한국은 처음이에요?", meaning: "Okay. Is this your first time in Korea?" },
+        { speaker: "Lucius", text: "네, 처음이에요. 말레이시아에서 왔어요.", meaning: "Yes, it's my first time. I'm from Malaysia." },
+        { speaker: "Driver", text: "와, 한국어 잘하시네요!", meaning: "Wow, you speak Korean well!" },
+        { speaker: "Lucius", text: "아니요, 조금 해요.", meaning: "No, just a little." },
+        { speaker: "Driver", text: "여기예요. 만 이천 원이에요.", meaning: "Here we are. It's 12,000 won." },
+      ],
+      questions: [
+        { q: "Where is Lucius going?", options: ["Seoul station", "Myeongdong station", "The airport", "His hotel"], answer: 1 },
+        { q: "What does the driver say about Lucius's Korean?", options: ["It's hard to understand", "He speaks well", "He should speak slowly", "He should use English"], answer: 1 },
+        { q: "How much is the fare?", options: ["10,000 won", "12,000 won", "20,000 won", "2,000 won"], answer: 1 },
+      ],
+    },
+    {
+      id: "ko-shop",
+      title: "Buying a jacket",
+      setting: "A clothes shop in winter",
+      lines: [
+        { speaker: "Staff", text: "어서 오세요. 뭐 찾으세요?", meaning: "Welcome. What are you looking for?" },
+        { speaker: "Lucius", text: "재킷 있어요? 너무 추워요.", meaning: "Do you have jackets? It's so cold." },
+        { speaker: "Staff", text: "네, 이거 어때요?", meaning: "Yes, how about this one?" },
+        { speaker: "Lucius", text: "좋아요. 얼마예요?", meaning: "Nice. How much is it?" },
+        { speaker: "Staff", text: "팔만 원이에요.", meaning: "It's 80,000 won." },
+        { speaker: "Lucius", text: "너무 비싸요. 그냥 구경할게요.", meaning: "That's too expensive. I'll just look around." },
+      ],
+      questions: [
+        { q: "What does Lucius want?", options: ["A hat", "A jacket", "Shoes", "A bag"], answer: 1 },
+        { q: "Why does he want it?", options: ["It's cold", "It's raining", "It's a gift", "For work"], answer: 0 },
+        { q: "Does he buy it?", options: ["Yes", "No, it's too expensive", "He buys two", "He buys a cheaper one"], answer: 1 },
+      ],
+    },
+    {
+      id: "ko-weather",
+      title: "First winter",
+      setting: "Outside the office with a colleague",
+      lines: [
+        { speaker: "Minji", text: "오늘 정말 추워요!", meaning: "It's really cold today!" },
+        { speaker: "Lucius", text: "네, 너무 추워요. 말레이시아는 항상 더워요.", meaning: "Yes, it's so cold. Malaysia is always hot." },
+        { speaker: "Minji", text: "정말요? 겨울이 없어요?", meaning: "Really? There's no winter?" },
+        { speaker: "Lucius", text: "네, 없어요. 그래서 한국 겨울은 처음이에요.", meaning: "Right, there isn't. So this is my first Korean winter." },
+        { speaker: "Minji", text: "따뜻한 커피 마실까요?", meaning: "Shall we get a hot coffee?" },
+        { speaker: "Lucius", text: "좋아요!", meaning: "Sounds good!" },
+      ],
+      questions: [
+        { q: "What is the weather like in Malaysia?", options: ["Always hot", "Cold winters", "Snowy", "Like Korea"], answer: 0 },
+        { q: "Lucius answers 네, 없어요. What does 네 mean here?", options: ["Yes, there is a winter", "Right, there isn't one", "I don't know", "Pardon?"], answer: 1 },
+        { q: "What does Minji suggest?", options: ["Going home", "A hot coffee", "Buying a jacket", "Taking a taxi"], answer: 1 },
       ],
     },
   ],
