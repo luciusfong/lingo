@@ -42,7 +42,9 @@ export function Speak({ lang, voice, progress, update }: ModuleProps) {
         setError(
           msg === "not-allowed"
             ? "Microphone access is blocked. Allow it in the browser's site settings and try again."
-            : msg === "network"
+            : msg === "unavailable"
+              ? "No speech recogniser found on this device. On Android, install or update the Google app and Speech Services by Google."
+              : msg === "network"
               ? "Speech recognition needs an internet connection in this browser."
               : `Speech recognition stopped: ${msg}.`,
         );

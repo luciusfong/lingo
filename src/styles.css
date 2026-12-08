@@ -51,7 +51,8 @@ select {
 .app {
   max-width: 1080px;
   margin: 0 auto;
-  padding: 0 20px 64px;
+  padding: env(safe-area-inset-top, 0) max(20px, env(safe-area-inset-right, 0)) calc(64px + env(safe-area-inset-bottom, 0))
+    max(20px, env(safe-area-inset-left, 0));
 }
 
 /* ---- Header ------------------------------------------------------------ */
@@ -846,7 +847,7 @@ select {
 
 @media (max-width: 760px) {
   .app {
-    padding: 0 14px 48px;
+    padding: env(safe-area-inset-top, 0) 14px calc(48px + env(safe-area-inset-bottom, 0));
   }
   .top {
     gap: 8px;

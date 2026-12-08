@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { languageList, languages, type LangCode } from "./data";
 import { useProgress } from "./lib/progress";
-import { loadVoices, recognitionSupported, ttsSupported, voicesFor } from "./lib/speech";
+import { canSpeak, isNative, loadVoices, openVoiceInstall, recognitionSupported, ttsSupported, voicesFor, type Voice } from "./lib/speech";
 import type { VoiceSettings } from "./components/common";
 import { Speak } from "./components/Speak";
 import { Listen } from "./components/Listen";
@@ -39,7 +39,8 @@ function loadVoiceSettings(): Record<LangCode, VoiceSettings> {
 export default function App() {
   const [{ lang: code, tab }, setRoute] = useState(readHash);
   const [voiceSettings, setVoiceSettings] = useState(loadVoiceSettings);
-  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [voices, setVoices] = useState<Voice[]>([]);
+  const [hasVoice, setHasVoice] = useState(true);
   const [voicesLoaded, setVoicesLoaded] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const { progress, update, reset } = useProgress();
@@ -64,6 +65,7 @@ export default function App() {
   }, []);
   useEffect(() => {
     setVoices(voicesFor(lang.bcp47));
+    if (voicesLoaded) canSpeak(lang.bcp47).then(setHasVoice);
   }, [lang.bcp47, voicesLoaded]);
 
   useEffect(() => {
@@ -77,9 +79,13 @@ export default function App() {
 
   const warnings: string[] = [];
   if (!ttsSupported) warnings.push("This browser can't speak text aloud, so listening practice won't work here.");
-  else if (voicesLoaded && voices.length === 0)
-    warnings.push(`No ${lang.name} voice is installed on this device, so audio may sound wrong. ${lang.voiceHelp}`);
-  if (!recognitionSupported && (tab === "speak"))
+  else if (voicesLoaded && !hasVoice)
+    warnings.push(
+      isNative
+        ? `No ${lang.name} voice is installed on this phone, so audio may sound wrong. Use "Install voices" under Voice, then pick ${lang.name}.`
+        : `No ${lang.name} voice is installed on this device, so audio may sound wrong. ${lang.voiceHelp}`,
+    );
+  if (!recognitionSupported && tab === "speak")
     warnings.push("Speech scoring needs Chrome or Edge. Here you can still record yourself and compare with the model.");
 
   return (
@@ -134,6 +140,11 @@ export default function App() {
               ))}
             </select>
           </label>
+          {isNative && (
+            <button className="btn btn-quiet" onClick={openVoiceInstall}>
+              Install voices
+            </button>
+          )}
         </div>
       )}
 

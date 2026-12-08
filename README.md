@@ -29,6 +29,25 @@ npm run dev
 
 Every push to `main` builds and deploys to GitHub Pages via `.github/workflows/deploy.yml`. If the first run fails at "configure-pages", open **Settings › Pages** in the repo, set **Source** to **GitHub Actions**, and re-run the workflow.
 
+## Android app
+
+The same app is wrapped with [Capacitor](https://capacitorjs.com) as an Android APK. On Android it uses the phone's own speech engines (native plugins) because Android's WebView has no Web Speech API.
+
+- **Get the APK:** every push to `main` runs `.github/workflows/android.yml`, which builds the APK and attaches it to a new release under **Releases**. Download it on your phone, open it, and allow installs from that source.
+- **Updates** install over the previous version and keep your progress: builds are signed with a fixed debug key (`android/app/lingo-debug.keystore`, not secret) and the version code is the CI run number.
+- **Speech:** recognition uses Google's speech service, so the phone needs the Google app / Speech Services by Google. If a language has no voice, open **Voice › Install voices** in the app.
+- On Android the app doesn't record your voice for playback, because the recogniser needs the microphone to itself.
+
+Build locally (needs Android Studio / the Android SDK and JDK 21):
+
+```bash
+npm install
+npm run build
+npx cap sync android
+cd android && ./gradlew assembleDebug
+# APK: android/app/build/outputs/apk/debug/app-debug.apk
+```
+
 ## Adding content
 
 All lessons live in `src/data/korean.ts` and `src/data/russian.ts`: phrases, letters and dialogues with questions. To add a language, copy one of those files, fill it in, add its code to `LangCode` in `src/data/types.ts`, register it in `src/data/index.ts`, and add an empty entry for it in `src/lib/progress.ts`.
