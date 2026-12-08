@@ -947,3 +947,99 @@ select {
   font-size: 20px;
   margin: 8px 0;
 }
+
+/* ---- Writing ----------------------------------------------------------- */
+
+.write-toggle {
+  margin-left: auto;
+}
+
+.write-prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+  margin: 8px 0 16px;
+}
+
+.write-prompt .meaning {
+  margin: 0;
+}
+
+.write-target {
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.write-cells {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.write-cells button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--grid);
+  border-radius: var(--radius);
+  background: #fff;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.write-cells .current button {
+  border-color: var(--ink);
+  border-width: 2px;
+}
+
+.write-cells .good button {
+  background: var(--good-bg);
+  color: var(--good);
+}
+
+.write-cells .try button {
+  background: var(--miss-bg);
+  color: var(--seal);
+}
+
+.write-pad {
+  width: min(100%, 420px);
+  margin: 0 auto;
+  border: 1px solid var(--grid);
+  border-radius: var(--radius);
+  background: #fff;
+  overflow: hidden;
+}
+
+.write-pad canvas {
+  display: block;
+  /* Keep the page from scrolling or zooming while drawing. */
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: crosshair;
+}
+
+.write-pad.locked canvas {
+  cursor: default;
+}
+
+.write-controls {
+  margin-top: 16px;
+}
+
+.write-note {
+  margin-top: 16px;
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .write-toggle {
+    margin-left: 0;
+  }
+}

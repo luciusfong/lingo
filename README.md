@@ -11,6 +11,7 @@ A small web app for practising **speaking, listening and comprehension** in Kore
 | **Listen** | Hear a phrase without reading it, then pick its meaning or pick which written phrase you heard. |
 | **Understand** | Short conversations (café, meeting someone, directions) played with two voices. Listen first, reveal the transcript or English only if needed, then answer questions. |
 | **Hangul / Cyrillic** | Letter chart you can tap to hear, plus a sound quiz. |
+| **Write** | Only on touch screens (phones, tablets, the Android app, touch or pen PCs). Draw letters and short words with a finger or stylus, tracing a grey guide or from memory, one square per character. Each square is scored on how much of the letter you covered and how much ink stayed on it, with missed parts shown in red. Stroke order is not checked yet. |
 | **Progress** | Phrases said clearly, listening accuracy, conversations understood, practice streak. |
 
 ## Browser notes
