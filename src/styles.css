@@ -903,3 +903,47 @@ select {
     transition: none !important;
   }
 }
+
+/* ---- Review ------------------------------------------------------------ */
+
+.tab-badge {
+  display: inline-block;
+  min-width: 18px;
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--seal);
+  color: #fff;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.review-prompt {
+  font-size: 26px;
+  margin: 12px 0 6px;
+  font-weight: 500;
+}
+
+.review-reason {
+  padding: 1px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--grid);
+}
+
+.reason-overdue,
+.reason-weak {
+  border-color: var(--seal);
+  color: var(--seal);
+}
+
+.reason-new {
+  border-color: var(--good);
+  color: var(--good);
+}
+
+.review-empty {
+  font-size: 20px;
+  margin: 8px 0;
+}

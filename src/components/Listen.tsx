@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { CharGrid, ModuleProps, SpeakerIcon, pickDistractors, say, shuffle } from "./common";
 import type { Phrase } from "../data/types";
+import { noteOutside, withReview } from "../lib/review";
 
 type Mode = "meaning" | "script";
 
@@ -39,7 +40,15 @@ export function Listen({ lang, voice, progress, update }: ModuleProps) {
     setPicked(p.id);
     const ok = p.id === round.phrase.id;
     setSession((s) => ({ correct: s.correct + (ok ? 1 : 0), total: s.total + 1 }));
-    update((pr) => ({ ...pr, listen: { correct: pr.listen.correct + (ok ? 1 : 0), total: pr.listen.total + 1 } }));
+    // A wrong answer brings the phrase back for review today; a right one leaves its schedule alone.
+    const id = round.phrase.id;
+    update((pr) =>
+      withReview(
+        { ...pr, listen: { correct: pr.listen.correct + (ok ? 1 : 0), total: pr.listen.total + 1 } },
+        id,
+        ok ? undefined : noteOutside(pr.review[id], 0),
+      ),
+    );
   }
 
   function next() {

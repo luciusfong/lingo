@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CharGrid, MicIcon, ModuleProps, SpeakerIcon, say } from "./common";
 import { bestMatch, markTarget, verdict } from "../lib/score";
+import { noteOutside, withReview } from "../lib/review";
 import { listenOnce, recognitionSupported, startRecording, stopSpeaking, type Listening, type Recording } from "../lib/speech";
 
 type Result = { heard: string; score: number; audio: string | null } | null;
@@ -67,7 +68,13 @@ export function Speak({ lang, voice, progress, update }: ModuleProps) {
       const best = bestMatch(phrase.text, alts);
       setResult({ heard: best.text, score: alts.length ? best.score : 0, audio });
       if (alts.length) {
-        update((p) => ({ ...p, speak: { ...p.speak, [phrase.id]: Math.max(p.speak[phrase.id] ?? 0, best.score) } }));
+        update((p) =>
+          withReview(
+            { ...p, speak: { ...p.speak, [phrase.id]: Math.max(p.speak[phrase.id] ?? 0, best.score) } },
+            phrase.id,
+            noteOutside(p.review[phrase.id], best.score),
+          ),
+        );
       }
     }
     setState("idle");

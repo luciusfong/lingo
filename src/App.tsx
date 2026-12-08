@@ -8,10 +8,13 @@ import { Listen } from "./components/Listen";
 import { Understand } from "./components/Understand";
 import { Letters } from "./components/Letters";
 import { ProgressView } from "./components/Progress";
+import { Review } from "./components/Review";
+import { dueCount } from "./lib/review";
 
-type Tab = "speak" | "listen" | "understand" | "letters" | "progress";
+type Tab = "review" | "speak" | "listen" | "understand" | "letters" | "progress";
 
 const tabLabels: Record<Tab, string> = {
+  review: "Review",
   speak: "Speak",
   listen: "Listen",
   understand: "Understand",
@@ -77,6 +80,8 @@ export default function App() {
 
   const moduleProps = { lang, voice, progress: progress[code], update: (fn: Parameters<typeof update>[1]) => update(code, fn) };
 
+  const due = dueCount(lang, progress[code]);
+
   const warnings: string[] = [];
   if (!ttsSupported) warnings.push("This browser can't speak text aloud, so listening practice won't work here.");
   else if (voicesLoaded && !hasVoice)
@@ -85,7 +90,7 @@ export default function App() {
         ? `No ${lang.name} voice is installed on this phone, so audio may sound wrong. Use "Install voices" under Voice, then pick ${lang.name}.`
         : `No ${lang.name} voice is installed on this device, so audio may sound wrong. ${lang.voiceHelp}`,
     );
-  if (!recognitionSupported && tab === "speak")
+  if (!recognitionSupported && (tab === "speak" || tab === "review"))
     warnings.push("Speech scoring needs Chrome or Edge. Here you can still record yourself and compare with the model.");
 
   return (
@@ -161,6 +166,11 @@ export default function App() {
             }}
           >
             {t === "letters" ? lang.script : tabLabels[t]}
+            {t === "review" && due > 0 && (
+              <span className="tab-badge" aria-label={`${due} due`}>
+                {due}
+              </span>
+            )}
           </a>
         ))}
       </nav>
@@ -171,6 +181,7 @@ export default function App() {
             {w}
           </p>
         ))}
+        {tab === "review" && <Review key={code} {...moduleProps} />}
         {tab === "speak" && <Speak key={code} {...moduleProps} />}
         {tab === "listen" && <Listen key={code} {...moduleProps} />}
         {tab === "understand" && <Understand key={code} {...moduleProps} />}
