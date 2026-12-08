@@ -1,0 +1,31 @@
+{
+  "name": "lingo",
+  "version": "0.1.0",
+  "description": "Practise speaking, listening and comprehension in Korean and Russian",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/luciusfong/lingo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/luciusfong/lingo/issues"
+  },
+  "homepage": "https://github.com/luciusfong/lingo#readme",
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21"
+  },
+  "private": true,
+  "type": "module"
+}
