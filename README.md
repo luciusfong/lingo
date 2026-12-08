@@ -25,6 +25,8 @@ npm install
 npm run dev
 ```
 
+Run the unit tests (scoring and progress) with `npm test`. They also run in CI on every push and pull request, and the Pages and APK builds stop if they fail.
+
 ## Deploy
 
 Every push to `main` builds and deploys to GitHub Pages via `.github/workflows/deploy.yml`. If the first run fails at "configure-pages", open **Settings › Pages** in the repo, set **Source** to **GitHub Actions**, and re-run the workflow.

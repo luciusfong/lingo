@@ -34,6 +34,7 @@ jobs:
         run: echo "ANDROID_HOME=$ANDROID_HOME" && ls "$ANDROID_HOME/platforms" | tail -3
 
       - run: npm ci
+      - run: npm test
       - run: npm run build
       - run: npx cap sync android
 
