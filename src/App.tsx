@@ -7,11 +7,13 @@ import { Speak } from "./components/Speak";
 import { Listen } from "./components/Listen";
 import { Understand } from "./components/Understand";
 import { Letters } from "./components/Letters";
+import { Write } from "./components/Write";
 import { ProgressView } from "./components/Progress";
 import { Review } from "./components/Review";
 import { dueCount } from "./lib/review";
+import { useTouchCapable } from "./lib/touch";
 
-type Tab = "review" | "speak" | "listen" | "understand" | "letters" | "progress";
+type Tab = "review" | "speak" | "listen" | "understand" | "letters" | "write" | "progress";
 
 const tabLabels: Record<Tab, string> = {
   review: "Review",
@@ -19,6 +21,7 @@ const tabLabels: Record<Tab, string> = {
   listen: "Listen",
   understand: "Understand",
   letters: "Letters",
+  write: "Write",
   progress: "Progress",
 };
 
@@ -47,6 +50,7 @@ export default function App() {
   const [voicesLoaded, setVoicesLoaded] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const { progress, update, reset } = useProgress();
+  const touch = useTouchCapable();
   const lang = languages[code];
   const voice = voiceSettings[code];
 
@@ -154,25 +158,27 @@ export default function App() {
       )}
 
       <nav className="tabs" aria-label="Practice">
-        {(Object.keys(tabLabels) as Tab[]).map((t) => (
-          <a
-            key={t}
-            href={`#/${code}/${t}`}
-            className="tab"
-            aria-current={t === tab ? "page" : undefined}
-            onClick={(e) => {
-              e.preventDefault();
-              go({ tab: t });
-            }}
-          >
-            {t === "letters" ? lang.script : tabLabels[t]}
-            {t === "review" && due > 0 && (
-              <span className="tab-badge" aria-label={`${due} due`}>
-                {due}
-              </span>
-            )}
-          </a>
-        ))}
+        {(Object.keys(tabLabels) as Tab[])
+          .filter((t) => t !== "write" || touch || tab === "write")
+          .map((t) => (
+            <a
+              key={t}
+              href={`#/${code}/${t}`}
+              className="tab"
+              aria-current={t === tab ? "page" : undefined}
+              onClick={(e) => {
+                e.preventDefault();
+                go({ tab: t });
+              }}
+            >
+              {t === "letters" ? lang.script : tabLabels[t]}
+              {t === "review" && due > 0 && (
+                <span className="tab-badge" aria-label={`${due} due`}>
+                  {due}
+                </span>
+              )}
+            </a>
+          ))}
       </nav>
 
       <main>
@@ -186,6 +192,7 @@ export default function App() {
         {tab === "listen" && <Listen key={code} {...moduleProps} />}
         {tab === "understand" && <Understand key={code} {...moduleProps} />}
         {tab === "letters" && <Letters key={code} {...moduleProps} />}
+        {tab === "write" && <Write key={code} {...moduleProps} />}
         {tab === "progress" && <ProgressView lang={lang} progress={progress[code]} onReset={() => reset(code)} />}
       </main>
     </div>

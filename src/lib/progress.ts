@@ -9,6 +9,8 @@ export interface LangProgress {
   /** Best comprehension result per dialogue id: correct answers. */
   dialogues: Record<string, number>;
   letters: { correct: number; total: number };
+  /** Writing practice: pieces written at or above the pass score, out of all finished. */
+  writing: { correct: number; total: number };
   /** YYYY-MM-DD dates with any practice. */
   days: string[];
   /** Spaced repetition schedule per phrase id. */
@@ -24,6 +26,7 @@ const empty = (): LangProgress => ({
   listen: { correct: 0, total: 0 },
   dialogues: {},
   letters: { correct: 0, total: 0 },
+  writing: { correct: 0, total: 0 },
   days: [],
   review: {},
 });
