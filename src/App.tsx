@@ -12,6 +12,7 @@ import { ProgressView } from "./components/Progress";
 import { Review } from "./components/Review";
 import { dueCount } from "./lib/review";
 import { useTouchCapable } from "./lib/touch";
+import { GuitarCourse, isGuitarTab, type GuitarTab } from "./guitar/GuitarCourse";
 
 type Tab = "review" | "speak" | "listen" | "understand" | "letters" | "write" | "progress";
 
@@ -25,11 +26,29 @@ const tabLabels: Record<Tab, string> = {
   progress: "Progress",
 };
 
-function readHash(): { lang: LangCode; tab: Tab } {
+/** A course is one of the languages, or guitar ("gt"). */
+type Course = LangCode | "gt";
+
+interface Route {
+  course: Course;
+  /** The language shown when the course is a language; kept while on guitar so voice settings stay put. */
+  lang: LangCode;
+  tab: Tab;
+  guitarTab: GuitarTab;
+}
+
+const isLang = (x: string | null | undefined): x is LangCode => x === "ko" || x === "ru";
+
+function readHash(): Route {
   const [, l, t] = window.location.hash.split("/");
-  const lang = (l === "ru" || l === "ko" ? l : localStorage.getItem("lingo.lang") ?? "ko") as LangCode;
-  const tab = (t && t in tabLabels ? t : "speak") as Tab;
-  return { lang, tab };
+  const stored = localStorage.getItem("lingo.lang");
+  const course: Course = isLang(l) || l === "gt" ? l : isLang(stored) || stored === "gt" ? stored : "ko";
+  const lastLang = localStorage.getItem("lingo.lastLang");
+  const lang: LangCode = isLang(course) ? course : isLang(lastLang) ? lastLang : "ko";
+  const storedGuitarTab = localStorage.getItem("lingo.guitar.tab") ?? undefined;
+  const guitarTab: GuitarTab = course === "gt" && isGuitarTab(t) ? t : isGuitarTab(storedGuitarTab) ? storedGuitarTab : "tuner";
+  const tab = (course !== "gt" && t && t in tabLabels ? t : "speak") as Tab;
+  return { course, lang, tab, guitarTab };
 }
 
 function loadVoiceSettings(): Record<LangCode, VoiceSettings> {
@@ -43,7 +62,8 @@ function loadVoiceSettings(): Record<LangCode, VoiceSettings> {
 }
 
 export default function App() {
-  const [{ lang: code, tab }, setRoute] = useState(readHash);
+  const [route, setRoute] = useState(readHash);
+  const { course, lang: code, tab, guitarTab } = route;
   const [voiceSettings, setVoiceSettings] = useState(loadVoiceSettings);
   const [voices, setVoices] = useState<Voice[]>([]);
   const [hasVoice, setHasVoice] = useState(true);
@@ -61,11 +81,13 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const h = `#/${code}/${tab}`;
+    const h = course === "gt" ? `#/gt/${guitarTab}` : `#/${code}/${tab}`;
     if (window.location.hash !== h) window.history.replaceState(null, "", h);
-    localStorage.setItem("lingo.lang", code);
+    localStorage.setItem("lingo.lang", course);
+    localStorage.setItem("lingo.lastLang", code);
+    localStorage.setItem("lingo.guitar.tab", guitarTab);
     document.documentElement.lang = "en";
-  }, [code, tab]);
+  }, [course, code, tab, guitarTab]);
 
   useEffect(() => {
     loadVoices().then(() => setVoicesLoaded(true));
@@ -79,7 +101,14 @@ export default function App() {
     localStorage.setItem("lingo.voice", JSON.stringify(voiceSettings));
   }, [voiceSettings]);
 
-  const go = (next: Partial<{ lang: LangCode; tab: Tab }>) => setRoute({ lang: next.lang ?? code, tab: next.tab ?? tab });
+  const go = (next: Partial<{ lang: LangCode; tab: Tab }>) =>
+    setRoute((r) => ({
+      ...r,
+      course: next.lang ?? (r.course === "gt" ? r.lang : r.course),
+      lang: next.lang ?? r.lang,
+      tab: next.tab ?? r.tab,
+    }));
+  const goGuitar = (t?: GuitarTab) => setRoute((r) => ({ ...r, course: "gt", guitarTab: t ?? r.guitarTab }));
   const setVoice = (v: Partial<VoiceSettings>) => setVoiceSettings((s) => ({ ...s, [code]: { ...s[code], ...v } }));
 
   const moduleProps = { lang, voice, progress: progress[code], update: (fn: Parameters<typeof update>[1]) => update(code, fn) };
@@ -98,7 +127,7 @@ export default function App() {
     warnings.push("Speech scoring needs Chrome or Edge. Here you can still record yourself and compare with the model.");
 
   return (
-    <div className={`app lang-${code}`}>
+    <div className={`app lang-${course}`}>
       <header className="top">
         <div className="brand">
           <span className="seal" aria-hidden="true">
@@ -106,12 +135,12 @@ export default function App() {
           </span>
           <span className="wordmark">Lingo</span>
         </div>
-        <div className="lang-switch" role="radiogroup" aria-label="Language">
+        <div className="lang-switch" role="radiogroup" aria-label="Course">
           {languageList.map((l) => (
             <button
               key={l.code}
               role="radio"
-              aria-checked={l.code === code}
+              aria-checked={l.code === course}
               className="lang-btn"
               lang={l.bcp47}
               onClick={() => go({ lang: l.code })}
@@ -119,13 +148,20 @@ export default function App() {
               {l.native}
             </button>
           ))}
+          <button role="radio" aria-checked={course === "gt"} className="lang-btn" onClick={() => goGuitar()}>
+            Guitar
+          </button>
         </div>
-        <button className="btn btn-quiet settings-btn" aria-expanded={showSettings} onClick={() => setShowSettings((s) => !s)}>
-          Voice
-        </button>
+        {course !== "gt" && (
+          <button className="btn btn-quiet settings-btn" aria-expanded={showSettings} onClick={() => setShowSettings((s) => !s)}>
+            Voice
+          </button>
+        )}
       </header>
 
-      {showSettings && (
+      {course === "gt" && <GuitarCourse tab={guitarTab} go={goGuitar} />}
+
+      {course !== "gt" && showSettings && (
         <div className="settings" role="group" aria-label="Voice settings">
           <label>
             Speed <span>{voice.rate.toFixed(2)}×</span>
@@ -157,44 +193,48 @@ export default function App() {
         </div>
       )}
 
-      <nav className="tabs" aria-label="Practice">
-        {(Object.keys(tabLabels) as Tab[])
-          .filter((t) => t !== "write" || touch || tab === "write")
-          .map((t) => (
-            <a
-              key={t}
-              href={`#/${code}/${t}`}
-              className="tab"
-              aria-current={t === tab ? "page" : undefined}
-              onClick={(e) => {
-                e.preventDefault();
-                go({ tab: t });
-              }}
-            >
-              {t === "letters" ? lang.script : tabLabels[t]}
-              {t === "review" && due > 0 && (
-                <span className="tab-badge" aria-label={`${due} due`}>
-                  {due}
-                </span>
-              )}
-            </a>
-          ))}
-      </nav>
+      {course !== "gt" && (
+        <>
+          <nav className="tabs" aria-label="Practice">
+            {(Object.keys(tabLabels) as Tab[])
+              .filter((t) => t !== "write" || touch || tab === "write")
+              .map((t) => (
+                <a
+                  key={t}
+                  href={`#/${code}/${t}`}
+                  className="tab"
+                  aria-current={t === tab ? "page" : undefined}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    go({ tab: t });
+                  }}
+                >
+                  {t === "letters" ? lang.script : tabLabels[t]}
+                  {t === "review" && due > 0 && (
+                    <span className="tab-badge" aria-label={`${due} due`}>
+                      {due}
+                    </span>
+                  )}
+                </a>
+              ))}
+          </nav>
 
-      <main>
-        {warnings.map((w) => (
-          <p key={w} className="warning">
-            {w}
-          </p>
-        ))}
-        {tab === "review" && <Review key={code} {...moduleProps} />}
-        {tab === "speak" && <Speak key={code} {...moduleProps} />}
-        {tab === "listen" && <Listen key={code} {...moduleProps} />}
-        {tab === "understand" && <Understand key={code} {...moduleProps} />}
-        {tab === "letters" && <Letters key={code} {...moduleProps} />}
-        {tab === "write" && <Write key={code} {...moduleProps} />}
-        {tab === "progress" && <ProgressView lang={lang} progress={progress[code]} onReset={() => reset(code)} />}
-      </main>
+          <main>
+            {warnings.map((w) => (
+              <p key={w} className="warning">
+                {w}
+              </p>
+            ))}
+            {tab === "review" && <Review key={code} {...moduleProps} />}
+            {tab === "speak" && <Speak key={code} {...moduleProps} />}
+            {tab === "listen" && <Listen key={code} {...moduleProps} />}
+            {tab === "understand" && <Understand key={code} {...moduleProps} />}
+            {tab === "letters" && <Letters key={code} {...moduleProps} />}
+            {tab === "write" && <Write key={code} {...moduleProps} />}
+            {tab === "progress" && <ProgressView lang={lang} progress={progress[code]} onReset={() => reset(code)} />}
+          </main>
+        </>
+      )}
     </div>
   );
 }
