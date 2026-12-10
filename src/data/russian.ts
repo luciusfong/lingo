@@ -29,6 +29,65 @@ export const russian: Language = {
     { id: "ru-bill", theme: "Food", text: "Счёт, пожалуйста", roman: "schyot, pozhaluysta", meaning: "The bill, please" },
     { id: "ru-dunno", theme: "When you're stuck", text: "Я не понимаю", roman: "ya ne ponimayu", meaning: "I don't understand" },
     { id: "ru-slow", theme: "When you're stuck", text: "Говорите медленнее, пожалуйста", roman: "govorite medlenneye, pozhaluysta", meaning: "Please speak more slowly" },
+    { id: "ru-again", theme: "When you're stuck", text: "Повторите, пожалуйста", roman: "povtorite, pozhaluysta", meaning: "Please repeat that" },
+    { id: "ru-whatmean", theme: "When you're stuck", text: "Что это значит?", roman: "chto eto znachit?", meaning: "What does it mean?", note: "что is said 'shto'." },
+    { id: "ru-howsay", theme: "When you're stuck", text: "Как это по-русски?", roman: "kak eto po-russki?", meaning: "What is it in Russian?", note: "Point at something and ask." },
+    { id: "ru-write", theme: "When you're stuck", text: "Напишите, пожалуйста", roman: "napishite, pozhaluysta", meaning: "Please write it down" },
+    { id: "ru-help", theme: "When you're stuck", text: "Помогите, пожалуйста", roman: "pomogite, pozhaluysta", meaning: "Please help me" },
+
+    // Greetings (more)
+    { id: "ru-bye-casual", theme: "Greetings", text: "Пока", roman: "poka", meaning: "Bye (casual)" },
+    { id: "ru-howareyou", theme: "Greetings", text: "Как дела?", roman: "kak dela?", meaning: "How are you?" },
+    { id: "ru-fine", theme: "Greetings", text: "Хорошо, спасибо", roman: "khorosho, spasibo", meaning: "Fine, thanks" },
+    { id: "ru-morning", theme: "Greetings", text: "Доброе утро", roman: "dobroye utro", meaning: "Good morning" },
+    { id: "ru-day", theme: "Greetings", text: "Добрый день", roman: "dobryy den'", meaning: "Good afternoon", note: "Safe greeting for most of the day." },
+    { id: "ru-evening", theme: "Greetings", text: "Добрый вечер", roman: "dobryy vecher", meaning: "Good evening" },
+    { id: "ru-tomorrow", theme: "Greetings", text: "До завтра", roman: "do zavtra", meaning: "See you tomorrow" },
+
+    // About me (more)
+    { id: "ru-live", theme: "About me", text: "Я живу на Пенанге", roman: "ya zhivu na Penange", meaning: "I live in Penang", note: "на, not в, because Penang is an island." },
+    { id: "ru-learning", theme: "About me", text: "Я изучаю русский язык", roman: "ya izuchayu russkiy yazyk", meaning: "I'm learning Russian" },
+    { id: "ru-alittle", theme: "About me", text: "Я немного говорю по-русски", roman: "ya nemnogo govoryu po-russki", meaning: "I speak a little Russian" },
+    { id: "ru-english", theme: "About me", text: "Вы говорите по-английски?", roman: "vy govorite po-angliyski?", meaning: "Do you speak English?" },
+    { id: "ru-firsttime", theme: "About me", text: "Я здесь первый раз", roman: "ya zdes' pervyy raz", meaning: "It's my first time here", note: "For your first trip." },
+
+    // Work
+    { id: "ru-whatjob", theme: "Work", text: "Кем вы работаете?", roman: "kem vy rabotayete?", meaning: "What do you do (for work)?" },
+    { id: "ru-company", theme: "Work", text: "Я работаю в компании", roman: "ya rabotayu v kompanii", meaning: "I work at a company" },
+    { id: "ru-production", theme: "Work", text: "Я инженер по производству", roman: "ya inzhener po proizvodstvu", meaning: "I'm a production engineer" },
+    { id: "ru-it", theme: "Work", text: "Ещё я работаю в IT", roman: "yeshchyo ya rabotayu v ay-ti", meaning: "I also work in IT", note: "IT is said «ай-ти»." },
+    { id: "ru-busy", theme: "Work", text: "Сейчас много работы", roman: "seychas mnogo raboty", meaning: "I have a lot of work right now" },
+    { id: "ru-meeting", theme: "Work", text: "У меня встреча", roman: "u menya vstrecha", meaning: "I have a meeting" },
+
+    // Time and numbers
+    { id: "ru-time", theme: "Time and numbers", text: "Который час?", roman: "kotoryy chas?", meaning: "What time is it?" },
+    { id: "ru-count", theme: "Time and numbers", text: "Один, два, три", roman: "odin, dva, tri", meaning: "One, two, three" },
+    { id: "ru-moment", theme: "Time and numbers", text: "Одну минуту", roman: "odnu minutu", meaning: "Just a moment" },
+
+    // Out and about (more)
+    { id: "ru-taxi", theme: "Out and about", text: "Мне нужно такси", roman: "mne nuzhno taksi", meaning: "I need a taxi" },
+    { id: "ru-straight", theme: "Out and about", text: "Идите прямо", roman: "idite pryamo", meaning: "Go straight ahead" },
+    { id: "ru-leftright", theme: "Out and about", text: "Налево или направо?", roman: "nalevo ili napravo?", meaning: "Left or right?" },
+    { id: "ru-far", theme: "Out and about", text: "Это далеко?", roman: "eto daleko?", meaning: "Is it far?" },
+
+    // Food (more)
+    { id: "ru-menu", theme: "Food", text: "Меню, пожалуйста", roman: "menyu, pozhaluysta", meaning: "The menu, please" },
+    { id: "ru-thisone", theme: "Food", text: "Вот это, пожалуйста", roman: "vot eto, pozhaluysta", meaning: "This one, please", note: "Point at the menu. Works in shops too." },
+    { id: "ru-water", theme: "Food", text: "Воду, пожалуйста", roman: "vodu, pozhaluysta", meaning: "Water, please", note: "вода becomes воду when you ask for it." },
+    { id: "ru-tea", theme: "Food", text: "Чай с лимоном", roman: "chay s limonom", meaning: "Tea with lemon" },
+    { id: "ru-spicy", theme: "Food", text: "Это острое?", roman: "eto ostroye?", meaning: "Is it spicy?" },
+    { id: "ru-nospicy", theme: "Food", text: "Я не люблю острое", roman: "ya ne lyublyu ostroye", meaning: "I don't like spicy food" },
+    { id: "ru-hungry", theme: "Food", text: "Я хочу есть", roman: "ya khochu yest'", meaning: "I'm hungry", note: "Literally 'I want to eat'." },
+
+    // Shopping
+    { id: "ru-card", theme: "Shopping", text: "Можно картой?", roman: "mozhno kartoy?", meaning: "Can I pay by card?" },
+    { id: "ru-expensive", theme: "Shopping", text: "Это слишком дорого", roman: "eto slishkom dorogo", meaning: "That's too expensive" },
+    { id: "ru-looking", theme: "Shopping", text: "Я просто смотрю", roman: "ya prosto smotryu", meaning: "I'm just looking" },
+
+    // Feelings and weather
+    { id: "ru-cold", theme: "Feelings and weather", text: "Очень холодно", roman: "ochen' kholodno", meaning: "It's very cold", note: "Coming from Malaysia, you'll say this a lot in winter." },
+    { id: "ru-hot", theme: "Feelings and weather", text: "Жарко", roman: "zharko", meaning: "It's hot" },
+    { id: "ru-like", theme: "Feelings and weather", text: "Мне нравится", roman: "mne nravitsya", meaning: "I like it" },
   ],
   letters: [
     { group: "Look and sound familiar", char: "А", sound: "a", example: "мама", exampleMeaning: "mum" },
@@ -115,6 +174,100 @@ export const russian: Language = {
       questions: [
         { q: "Where is the metro?", options: ["On the left, by the café", "On the right, next to the bank", "Straight ahead", "Behind him"], answer: 1 },
         { q: "How long does it take to walk?", options: ["Five minutes", "Fifteen minutes", "One minute", "Half an hour"], answer: 0 },
+      ],
+    },
+    {
+      id: "ru-restaurant",
+      title: "Dinner out",
+      setting: "A restaurant in St Petersburg",
+      lines: [
+        { speaker: "Waiter", text: "Добрый вечер! Вот меню.", meaning: "Good evening! Here is the menu." },
+        { speaker: "Lucius", text: "Спасибо. Это острое?", meaning: "Thank you. Is this spicy?" },
+        { speaker: "Waiter", text: "Нет, не острое.", meaning: "No, it's not spicy." },
+        { speaker: "Lucius", text: "Отлично, я не люблю острое.", meaning: "Great, I don't like spicy food." },
+        { speaker: "Lucius", text: "Хорошо. Вот это, пожалуйста, и воду.", meaning: "Okay. This one, please, and water." },
+        { speaker: "Lucius", text: "Очень вкусно! Счёт, пожалуйста. Можно картой?", meaning: "Very tasty! The bill, please. Can I pay by card?" },
+        { speaker: "Waiter", text: "Да, конечно.", meaning: "Yes, of course." },
+      ],
+      questions: [
+        { q: "What time of day is it?", options: ["Morning", "Afternoon", "Evening", "Late night"], answer: 2 },
+        { q: "Is the dish spicy?", options: ["Very spicy", "No, not spicy", "A little", "The waiter doesn't know"], answer: 1 },
+        { q: "What does Lucius drink?", options: ["Tea", "Juice", "Coffee", "Water"], answer: 3 },
+      ],
+    },
+    {
+      id: "ru-work",
+      title: "Talking about work",
+      setting: "A tech meetup in Moscow",
+      lines: [
+        { speaker: "Dmitry", text: "Кем вы работаете?", meaning: "What do you do?" },
+        { speaker: "Lucius", text: "Я инженер по производству. Ещё я работаю в IT.", meaning: "I'm a production engineer. I also work in IT." },
+        { speaker: "Dmitry", text: "А где?", meaning: "And where?" },
+        { speaker: "Lucius", text: "В Малайзии, на Пенанге.", meaning: "In Malaysia, in Penang." },
+        { speaker: "Dmitry", text: "Интересно! Много работы?", meaning: "Interesting! Lots of work?" },
+        { speaker: "Lucius", text: "Да, очень много. Каждый день встречи.", meaning: "Yes, a lot. Meetings every day." },
+        { speaker: "Dmitry", text: "У меня тоже!", meaning: "Same here!" },
+      ],
+      questions: [
+        { q: "Where does Lucius work?", options: ["Moscow", "Kuala Lumpur", "Penang", "Kazan"], answer: 2 },
+        { q: "What kind of work does Lucius do?", options: ["Teaching", "Production and IT", "Sales", "Cooking"], answer: 1 },
+        { q: "What does he have every day?", options: ["Meetings", "Russian lessons", "Business trips", "Days off"], answer: 0 },
+        { q: "What does «У меня тоже» mean?", options: ["Not me", "Same here", "Really?", "Good luck"], answer: 1 },
+      ],
+    },
+    {
+      id: "ru-taxi-ride",
+      title: "Taking a taxi",
+      setting: "A taxi in Moscow",
+      lines: [
+        { speaker: "Driver", text: "Куда едем?", meaning: "Where are we going?" },
+        { speaker: "Lucius", text: "В гостиницу «Космос», пожалуйста.", meaning: "To the Cosmos hotel, please." },
+        { speaker: "Driver", text: "Вы откуда?", meaning: "Where are you from?" },
+        { speaker: "Lucius", text: "Я из Малайзии. Я здесь первый раз.", meaning: "I'm from Malaysia. It's my first time here." },
+        { speaker: "Driver", text: "Вы хорошо говорите по-русски!", meaning: "You speak Russian well!" },
+        { speaker: "Lucius", text: "Спасибо, но я говорю только немного.", meaning: "Thanks, but I only speak a little." },
+        { speaker: "Driver", text: "Вот гостиница. Восемьсот рублей.", meaning: "Here's the hotel. Eight hundred roubles." },
+      ],
+      questions: [
+        { q: "Where is Lucius going?", options: ["The metro", "A hotel", "The airport", "A café"], answer: 1 },
+        { q: "Has Lucius been here before?", options: ["Yes, many times", "Once before", "No, it's his first time", "He lives here"], answer: 2 },
+        { q: "How much is the fare?", options: ["80 roubles", "180 roubles", "800 roubles", "8,000 roubles"], answer: 2 },
+      ],
+    },
+    {
+      id: "ru-shop",
+      title: "Buying a hat",
+      setting: "A souvenir shop",
+      lines: [
+        { speaker: "Seller", text: "Здравствуйте! Вам помочь?", meaning: "Hello! Can I help you?" },
+        { speaker: "Lucius", text: "Спасибо, я просто смотрю. Сколько стоит эта шапка?", meaning: "Thanks, I'm just looking. How much is this hat?" },
+        { speaker: "Seller", text: "Две тысячи рублей.", meaning: "Two thousand roubles." },
+        { speaker: "Lucius", text: "Это слишком дорого.", meaning: "That's too expensive." },
+        { speaker: "Seller", text: "Хорошо, тысяча пятьсот.", meaning: "All right, one thousand five hundred." },
+        { speaker: "Lucius", text: "Хорошо, беру!", meaning: "Okay, I'll take it!" },
+      ],
+      questions: [
+        { q: "What does Lucius buy?", options: ["A hat", "A matryoshka doll", "Tea", "A scarf"], answer: 0 },
+        { q: "What was the first price?", options: ["1,500 roubles", "2,000 roubles", "1,000 roubles", "500 roubles"], answer: 1 },
+        { q: "What price does he pay?", options: ["2,000 roubles", "1,500 roubles", "1,000 roubles", "He doesn't buy it"], answer: 1 },
+      ],
+    },
+    {
+      id: "ru-weather",
+      title: "First winter",
+      setting: "Outside the office in January",
+      lines: [
+        { speaker: "Olga", text: "Ну как, холодно?", meaning: "So, is it cold for you?" },
+        { speaker: "Lucius", text: "Очень холодно! В Малайзии всегда жарко.", meaning: "Very cold! In Malaysia it's always hot." },
+        { speaker: "Olga", text: "Правда? А зимы нет?", meaning: "Really? And there's no winter?" },
+        { speaker: "Lucius", text: "Нет, зимы нет.", meaning: "No, there's no winter." },
+        { speaker: "Olga", text: "Тогда пойдём пить горячий чай!", meaning: "Then let's go and have some hot tea!" },
+        { speaker: "Lucius", text: "С удовольствием!", meaning: "With pleasure!" },
+      ],
+      questions: [
+        { q: "What is the weather like in Malaysia?", options: ["Always hot", "Cold winters", "Snowy", "Like Moscow"], answer: 0 },
+        { q: "What does Olga suggest?", options: ["Going home", "Hot tea", "Buying a hat", "Taking the metro"], answer: 1 },
+        { q: "What does «С удовольствием» mean?", options: ["No, thanks", "With pleasure", "Maybe later", "I'm cold"], answer: 1 },
       ],
     },
   ],
