@@ -37,7 +37,8 @@ export const turkish: Language = {
     { id: "tr-learning", theme: "About me", text: "Türkçe öğreniyorum", roman: "tewrk-cheh ur-reh-nee-yo-room", meaning: "I'm learning Turkish" },
     { id: "tr-alittle", theme: "About me", text: "Biraz Türkçe konuşuyorum", roman: "bee-raz tewrk-cheh ko-noo-shoo-yo-room", meaning: "I speak a little Turkish" },
     { id: "tr-english", theme: "About me", text: "İngilizce biliyor musunuz?", roman: "een-gee-leez-jeh bee-lee-yor moo-soo-nooz?", meaning: "Do you speak English?", note: "Literally 'Do you know English?'" },
-    { id: "tr-firsttime", theme: "About me", text: "İlk defa buradayım", roman: "ilk deh-fa boo-ra-da-yuhm", meaning: "It's my first time here" }, // GUESS: first visit
+    { id: "tr-wanttogo", theme: "About me", text: "Türkiye'ye gitmek istiyorum", roman: "tewr-kee-yeh-yeh geet-mek ees-tee-yo-room", meaning: "I want to go to Turkey" },
+    { id: "tr-firsttime", theme: "About me", text: "İlk defa buradayım", roman: "ilk deh-fa boo-ra-da-yuhm", meaning: "It's my first time here", note: "For when you arrive." },
 
     { id: "tr-whatjob", theme: "Work", text: "Ne iş yapıyorsunuz?", roman: "neh ish ya-puh-yor-soo-nooz?", meaning: "What do you do (for work)?" },
     { id: "tr-company", theme: "Work", text: "Bir şirkette çalışıyorum", roman: "beer sheer-ket-teh cha-luh-shuh-yo-room", meaning: "I work at a company" },
@@ -65,7 +66,8 @@ export const turkish: Language = {
     { id: "tr-thisone", theme: "Food", text: "Bunu istiyorum", roman: "boo-noo ees-tee-yo-room", meaning: "I'd like this one", note: "Point at the menu. Works in shops too." },
     { id: "tr-water", theme: "Food", text: "Su, lütfen", roman: "soo, lewt-fen", meaning: "Water, please" },
     { id: "tr-spicy", theme: "Food", text: "Acı mı?", roman: "a-juh muh?", meaning: "Is it spicy?" },
-    { id: "tr-likespicy", theme: "Food", text: "Acı severim", roman: "a-juh seh-veh-rim", meaning: "I love spicy food" }, // GUESS: taste
+    { id: "tr-nospicy", theme: "Food", text: "Acı sevmem", roman: "a-juh sev-mem", meaning: "I don't like spicy food" },
+    { id: "tr-notspicy", theme: "Food", text: "Acısız olsun, lütfen", roman: "a-juh-suhz ol-soon, lewt-fen", meaning: "Not spicy, please", note: "-sız means 'without'." },
     { id: "tr-hungry", theme: "Food", text: "Acıktım", roman: "a-juhk-tuhm", meaning: "I'm hungry", note: "Literally 'I've got hungry'." },
 
     { id: "tr-card", theme: "Shopping", text: "Kartla ödeyebilir miyim?", roman: "kart-la ur-deh-yeh-bee-leer mee-yim?", meaning: "Can I pay by card?" },
