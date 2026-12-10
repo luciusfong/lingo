@@ -44,16 +44,17 @@ export const korean: Language = {
 
     // About me (more)
     { id: "ko-malaysian", theme: "About me", text: "저는 말레이시아 사람이에요", roman: "jeoneun malleisia saramieyo", meaning: "I'm Malaysian" },
-    { id: "ko-live", theme: "About me", text: "쿠알라룸푸르에 살아요", roman: "kuallarumpureu-e sarayo", meaning: "I live in Kuala Lumpur" }, // GUESS: city
+    { id: "ko-live", theme: "About me", text: "페낭에 살아요", roman: "penang-e sarayo", meaning: "I live in Penang" },
     { id: "ko-learning", theme: "About me", text: "한국어를 공부해요", roman: "hangugeoreul gongbuhaeyo", meaning: "I'm studying Korean" },
     { id: "ko-alittle", theme: "About me", text: "한국어를 조금 해요", roman: "hangugeoreul jogeum haeyo", meaning: "I speak a little Korean" },
     { id: "ko-english", theme: "About me", text: "영어 할 수 있어요?", roman: "yeongeo hal su isseoyo?", meaning: "Can you speak English?" },
-    { id: "ko-firsttime", theme: "About me", text: "한국은 처음이에요", roman: "hangugeun cheoeumieyo", meaning: "It's my first time in Korea" }, // GUESS: first visit
+    { id: "ko-firsttime", theme: "About me", text: "한국은 처음이에요", roman: "hangugeun cheoeumieyo", meaning: "It's my first time in Korea", note: "For your first trip." },
 
     // Work
     { id: "ko-whatjob", theme: "Work", text: "무슨 일 하세요?", roman: "museun il haseyo?", meaning: "What do you do (for work)?" },
     { id: "ko-company", theme: "Work", text: "회사에서 일해요", roman: "hoesa-eseo ilhaeyo", meaning: "I work at a company" },
-    { id: "ko-software", theme: "Work", text: "소프트웨어 엔지니어예요", roman: "sopeuteuweeo enjinieoyeyo", meaning: "I'm a software engineer" }, // GUESS: kind of engineer
+    { id: "ko-production", theme: "Work", text: "생산 엔지니어예요", roman: "saengsan enjinieoyeyo", meaning: "I'm a production engineer" },
+    { id: "ko-it", theme: "Work", text: "IT 일도 해요", roman: "ai-ti ildo haeyo", meaning: "I do IT work too", note: "IT is said 아이티." },
     { id: "ko-busy", theme: "Work", text: "요즘 바빠요", roman: "yojeum bappayo", meaning: "I'm busy these days" },
     { id: "ko-meeting", theme: "Work", text: "회의가 있어요", roman: "hoeuiga isseoyo", meaning: "I have a meeting" },
 
@@ -72,7 +73,8 @@ export const korean: Language = {
     { id: "ko-menu", theme: "Food", text: "메뉴 주세요", roman: "menyu juseyo", meaning: "The menu, please" },
     { id: "ko-thisone", theme: "Food", text: "이거 주세요", roman: "igeo juseyo", meaning: "This one, please", note: "Point at the menu. Works in shops too." },
     { id: "ko-spicy", theme: "Food", text: "매워요?", roman: "maewoyo?", meaning: "Is it spicy?" },
-    { id: "ko-likespicy", theme: "Food", text: "매운 거 좋아해요", roman: "maeun geo joahaeyo", meaning: "I like spicy food" }, // GUESS: taste
+    { id: "ko-notspicy", theme: "Food", text: "안 맵게 해 주세요", roman: "an maepge hae juseyo", meaning: "Not spicy, please" },
+    { id: "ko-nospicy", theme: "Food", text: "매운 거 못 먹어요", roman: "maeun geo mot meogeoyo", meaning: "I can't eat spicy food" },
     { id: "ko-hungry", theme: "Food", text: "배고파요", roman: "baegopayo", meaning: "I'm hungry" },
     { id: "ko-bill", theme: "Food", text: "계산해 주세요", roman: "gyesanhae juseyo", meaning: "The bill, please" },
     { id: "ko-togo", theme: "Food", text: "포장해 주세요", roman: "pojanghae juseyo", meaning: "To take away, please", note: "Like 'bungkus' back home." },
@@ -178,13 +180,15 @@ export const korean: Language = {
         { speaker: "Staff", text: "여기 있어요.", meaning: "Here you are." },
         { speaker: "Lucius", text: "이거 매워요?", meaning: "Is this spicy?" },
         { speaker: "Staff", text: "네, 조금 매워요.", meaning: "Yes, a little spicy." },
-        { speaker: "Lucius", text: "괜찮아요. 매운 거 좋아해요. 이거 주세요.", meaning: "That's fine. I like spicy food. This one, please." },
+        { speaker: "Lucius", text: "매운 거 못 먹어요. 안 맵게 해 주세요.", meaning: "I can't eat spicy food. Not spicy, please." },
+        { speaker: "Staff", text: "네, 알겠습니다.", meaning: "Yes, certainly." },
         { speaker: "Lucius", text: "계산해 주세요. 카드 돼요?", meaning: "The bill, please. Can I pay by card?" },
         { speaker: "Staff", text: "네, 돼요.", meaning: "Yes, you can." },
       ],
       questions: [
         { q: "How many people are eating?", options: ["One", "Two", "Three", "Four"], answer: 0 },
         { q: "How spicy is the dish?", options: ["Very spicy", "A little spicy", "Not spicy at all", "He doesn't ask"], answer: 1 },
+        { q: "What does Lucius ask for?", options: ["Extra spicy", "Not spicy", "More rice", "A different table"], answer: 1 },
         { q: "How does Lucius pay?", options: ["Cash", "By card", "By phone", "His friend pays"], answer: 1 },
       ],
     },
@@ -194,15 +198,16 @@ export const korean: Language = {
       setting: "A tech meetup in Seoul",
       lines: [
         { speaker: "Jihun", text: "무슨 일 하세요?", meaning: "What do you do?" },
-        { speaker: "Lucius", text: "저는 엔지니어예요. 회사에서 일해요.", meaning: "I'm an engineer. I work at a company." },
+        { speaker: "Lucius", text: "저는 생산 엔지니어예요. IT 일도 해요.", meaning: "I'm a production engineer. I do IT work too." },
         { speaker: "Jihun", text: "아, 그래요? 회사가 어디에 있어요?", meaning: "Oh, really? Where is your company?" },
-        { speaker: "Lucius", text: "쿠알라룸푸르에 있어요.", meaning: "It's in Kuala Lumpur." },
+        { speaker: "Lucius", text: "말레이시아 페낭에 있어요.", meaning: "It's in Penang, Malaysia." },
         { speaker: "Jihun", text: "요즘 바빠요?", meaning: "Are you busy these days?" },
         { speaker: "Lucius", text: "네, 너무 바빠요. 회의가 많아요.", meaning: "Yes, very busy. There are lots of meetings." },
         { speaker: "Jihun", text: "저도요!", meaning: "Me too!" },
       ],
       questions: [
-        { q: "Where is Lucius's company?", options: ["Seoul", "Kuala Lumpur", "Penang", "Busan"], answer: 1 },
+        { q: "Where is Lucius's company?", options: ["Seoul", "Kuala Lumpur", "Penang", "Busan"], answer: 2 },
+        { q: "What kind of work does Lucius do?", options: ["Teaching", "Production and IT", "Sales", "Cooking"], answer: 1 },
         { q: "Why is Lucius busy?", options: ["Lots of meetings", "Korean lessons", "Travelling", "A new job"], answer: 0 },
         { q: "What does 저도요 mean?", options: ["Me too", "Really?", "Not me", "See you"], answer: 0 },
       ],

@@ -45,16 +45,17 @@ export const russian: Language = {
     { id: "ru-tomorrow", theme: "Greetings", text: "До завтра", roman: "do zavtra", meaning: "See you tomorrow" },
 
     // About me (more)
-    { id: "ru-live", theme: "About me", text: "Я живу в Куала-Лумпуре", roman: "ya zhivu v Kuala-Lumpure", meaning: "I live in Kuala Lumpur" }, // GUESS: city
+    { id: "ru-live", theme: "About me", text: "Я живу на Пенанге", roman: "ya zhivu na Penange", meaning: "I live in Penang", note: "на, not в, because Penang is an island." },
     { id: "ru-learning", theme: "About me", text: "Я изучаю русский язык", roman: "ya izuchayu russkiy yazyk", meaning: "I'm learning Russian" },
     { id: "ru-alittle", theme: "About me", text: "Я немного говорю по-русски", roman: "ya nemnogo govoryu po-russki", meaning: "I speak a little Russian" },
     { id: "ru-english", theme: "About me", text: "Вы говорите по-английски?", roman: "vy govorite po-angliyski?", meaning: "Do you speak English?" },
-    { id: "ru-firsttime", theme: "About me", text: "Я здесь первый раз", roman: "ya zdes' pervyy raz", meaning: "It's my first time here" }, // GUESS: first visit
+    { id: "ru-firsttime", theme: "About me", text: "Я здесь первый раз", roman: "ya zdes' pervyy raz", meaning: "It's my first time here", note: "For your first trip." },
 
     // Work
     { id: "ru-whatjob", theme: "Work", text: "Кем вы работаете?", roman: "kem vy rabotayete?", meaning: "What do you do (for work)?" },
     { id: "ru-company", theme: "Work", text: "Я работаю в компании", roman: "ya rabotayu v kompanii", meaning: "I work at a company" },
-    { id: "ru-software", theme: "Work", text: "Я инженер-программист", roman: "ya inzhener-programmist", meaning: "I'm a software engineer" }, // GUESS: kind of engineer
+    { id: "ru-production", theme: "Work", text: "Я инженер по производству", roman: "ya inzhener po proizvodstvu", meaning: "I'm a production engineer" },
+    { id: "ru-it", theme: "Work", text: "Ещё я работаю в IT", roman: "yeshchyo ya rabotayu v ay-ti", meaning: "I also work in IT", note: "IT is said «ай-ти»." },
     { id: "ru-busy", theme: "Work", text: "Сейчас много работы", roman: "seychas mnogo raboty", meaning: "I have a lot of work right now" },
     { id: "ru-meeting", theme: "Work", text: "У меня встреча", roman: "u menya vstrecha", meaning: "I have a meeting" },
 
@@ -75,7 +76,7 @@ export const russian: Language = {
     { id: "ru-water", theme: "Food", text: "Воду, пожалуйста", roman: "vodu, pozhaluysta", meaning: "Water, please", note: "вода becomes воду when you ask for it." },
     { id: "ru-tea", theme: "Food", text: "Чай с лимоном", roman: "chay s limonom", meaning: "Tea with lemon" },
     { id: "ru-spicy", theme: "Food", text: "Это острое?", roman: "eto ostroye?", meaning: "Is it spicy?" },
-    { id: "ru-likespicy", theme: "Food", text: "Я люблю острое", roman: "ya lyublyu ostroye", meaning: "I love spicy food" }, // GUESS: taste
+    { id: "ru-nospicy", theme: "Food", text: "Я не люблю острое", roman: "ya ne lyublyu ostroye", meaning: "I don't like spicy food" },
     { id: "ru-hungry", theme: "Food", text: "Я хочу есть", roman: "ya khochu yest'", meaning: "I'm hungry", note: "Literally 'I want to eat'." },
 
     // Shopping
@@ -183,6 +184,7 @@ export const russian: Language = {
         { speaker: "Waiter", text: "Добрый вечер! Вот меню.", meaning: "Good evening! Here is the menu." },
         { speaker: "Lucius", text: "Спасибо. Это острое?", meaning: "Thank you. Is this spicy?" },
         { speaker: "Waiter", text: "Нет, не острое.", meaning: "No, it's not spicy." },
+        { speaker: "Lucius", text: "Отлично, я не люблю острое.", meaning: "Great, I don't like spicy food." },
         { speaker: "Lucius", text: "Хорошо. Вот это, пожалуйста, и воду.", meaning: "Okay. This one, please, and water." },
         { speaker: "Lucius", text: "Очень вкусно! Счёт, пожалуйста. Можно картой?", meaning: "Very tasty! The bill, please. Can I pay by card?" },
         { speaker: "Waiter", text: "Да, конечно.", meaning: "Yes, of course." },
@@ -199,13 +201,16 @@ export const russian: Language = {
       setting: "A tech meetup in Moscow",
       lines: [
         { speaker: "Dmitry", text: "Кем вы работаете?", meaning: "What do you do?" },
-        { speaker: "Lucius", text: "Я инженер. Я работаю в компании в Куала-Лумпуре.", meaning: "I'm an engineer. I work at a company in Kuala Lumpur." },
+        { speaker: "Lucius", text: "Я инженер по производству. Ещё я работаю в IT.", meaning: "I'm a production engineer. I also work in IT." },
+        { speaker: "Dmitry", text: "А где?", meaning: "And where?" },
+        { speaker: "Lucius", text: "В Малайзии, на Пенанге.", meaning: "In Malaysia, in Penang." },
         { speaker: "Dmitry", text: "Интересно! Много работы?", meaning: "Interesting! Lots of work?" },
         { speaker: "Lucius", text: "Да, очень много. Каждый день встречи.", meaning: "Yes, a lot. Meetings every day." },
         { speaker: "Dmitry", text: "У меня тоже!", meaning: "Same here!" },
       ],
       questions: [
-        { q: "Where does Lucius work?", options: ["Moscow", "Kuala Lumpur", "Penang", "Kazan"], answer: 1 },
+        { q: "Where does Lucius work?", options: ["Moscow", "Kuala Lumpur", "Penang", "Kazan"], answer: 2 },
+        { q: "What kind of work does Lucius do?", options: ["Teaching", "Production and IT", "Sales", "Cooking"], answer: 1 },
         { q: "What does he have every day?", options: ["Meetings", "Russian lessons", "Business trips", "Days off"], answer: 0 },
         { q: "What does «У меня тоже» mean?", options: ["Not me", "Same here", "Really?", "Good luck"], answer: 1 },
       ],
