@@ -35,8 +35,9 @@ Every push to `main` builds and deploys to GitHub Pages via `.github/workflows/d
 
 The same app is wrapped with [Capacitor](https://capacitorjs.com) as an Android APK. On Android it uses the phone's own speech engines (native plugins) because Android's WebView has no Web Speech API.
 
-- **Get the APK:** every push to `main` runs `.github/workflows/android.yml`, which builds the APK and attaches it to a new release under **Releases**. Download it on your phone, open it, and allow installs from that source.
-- **Updates** install over the previous version and keep your progress: builds are signed with a fixed debug key (`android/app/lingo-debug.keystore`, not secret) and the version code is the CI run number.
+- **Get the APK:** download the latest APK from **Releases** on your phone, open it, and allow installs from that source. Releases are made by pushing a version tag (see below).
+- **Updates** install over the previous release and keep your progress, as long as every release is signed with the same release key.
+- **Build check:** every pull request and push to `main` runs `.github/workflows/android.yml`, which runs the tests and builds the APK without publishing it. The debug APK from that run is under the run's **Artifacts** for 14 days if you want to try a change before releasing it.
 - **Speech:** recognition uses Google's speech service, so the phone needs the Google app / Speech Services by Google. If a language has no voice, open **Voice › Install voices** in the app.
 - On Android the app doesn't record your voice for playback, because the recogniser needs the microphone to itself.
 
@@ -49,6 +50,52 @@ npx cap sync android
 cd android && ./gradlew assembleDebug
 # APK: android/app/build/outputs/apk/debug/app-debug.apk
 ```
+
+Local debug builds are signed with a fixed, non-secret debug key (`android/app/lingo-debug.keystore`), so they install over each other but not over release builds.
+
+## Releasing the Android app
+
+Push a tag like `v1.2.3` and `.github/workflows/release.yml` builds a release-signed APK, publishes it as a GitHub Release named `Lingo for Android 1.2.3`, and deletes all but the newest 5 releases (and their tags).
+
+```bash
+git checkout main && git pull
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+The Android version code comes from the tag (`v1.2.3` becomes `10203`), so each new tag must be higher than the last, and the minor and patch numbers must stay between 0 and 99.
+
+### One-time setup: the signing key
+
+Release APKs are signed with your own private key, kept in repo secrets. Make it once and keep a backup: if it's lost, future releases can't install over the old ones.
+
+1. Make the key (`keytool` comes with Java or Android Studio). Pick your own passwords:
+
+   ```bash
+   keytool -genkeypair -v -keystore lingo-release.jks -alias lingo \
+     -keyalg RSA -keysize 2048 -validity 10000
+   ```
+
+2. Turn it into text for GitHub:
+
+   ```bash
+   base64 -w0 lingo-release.jks > lingo-release.jks.txt   # macOS: base64 -i lingo-release.jks -o lingo-release.jks.txt
+   ```
+
+   On Windows PowerShell: `[Convert]::ToBase64String([IO.File]::ReadAllBytes("lingo-release.jks")) > lingo-release.jks.txt`
+
+3. In the repo, open **Settings › Secrets and variables › Actions › New repository secret** and add:
+
+   | Secret | Value |
+   | --- | --- |
+   | `ANDROID_KEYSTORE_BASE64` | contents of `lingo-release.jks.txt` |
+   | `ANDROID_KEYSTORE_PASSWORD` | the keystore password |
+   | `ANDROID_KEY_ALIAS` | `lingo` |
+   | `ANDROID_KEY_PASSWORD` | the key password (same as the keystore password unless you set a different one) |
+
+4. Keep `lingo-release.jks` and the passwords somewhere safe, and never commit them.
+
+The first release-signed APK can't install over the older debug-signed builds (`apk-N` releases), because Android only accepts updates signed with the same key. Uninstall the old app first; note that this clears its saved progress.
 
 ## Adding content
 
