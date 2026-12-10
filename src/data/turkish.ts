@@ -33,7 +33,7 @@ export const turkish: Language = {
     { id: "tr-nice", theme: "About me", text: "Memnun oldum", roman: "mem-noon ol-doom", meaning: "Nice to meet you" },
     { id: "tr-from", theme: "About me", text: "Ben Malezyalıyım", roman: "ben ma-lez-ya-luh-yuhm", meaning: "I'm from Malaysia", note: "-lı means 'from', -yım means 'I am'." },
     { id: "tr-engineer", theme: "About me", text: "Ben mühendisim", roman: "ben mew-hen-dee-sim", meaning: "I'm an engineer" },
-    { id: "tr-live", theme: "About me", text: "Kuala Lumpur'da yaşıyorum", roman: "kuala lumpur-da ya-shuh-yo-room", meaning: "I live in Kuala Lumpur" }, // GUESS: city
+    { id: "tr-live", theme: "About me", text: "Penang'da yaşıyorum", roman: "peh-nang-da ya-shuh-yo-room", meaning: "I live in Penang" },
     { id: "tr-learning", theme: "About me", text: "Türkçe öğreniyorum", roman: "tewrk-cheh ur-reh-nee-yo-room", meaning: "I'm learning Turkish" },
     { id: "tr-alittle", theme: "About me", text: "Biraz Türkçe konuşuyorum", roman: "bee-raz tewrk-cheh ko-noo-shoo-yo-room", meaning: "I speak a little Turkish" },
     { id: "tr-english", theme: "About me", text: "İngilizce biliyor musunuz?", roman: "een-gee-leez-jeh bee-lee-yor moo-soo-nooz?", meaning: "Do you speak English?", note: "Literally 'Do you know English?'" },
@@ -198,12 +198,12 @@ export const turkish: Language = {
         { speaker: "Mehmet", text: "Ne iş yapıyorsunuz?", meaning: "What do you do?" },
         { speaker: "Lucius", text: "Mühendisim. Yazılım mühendisiyim.", meaning: "I'm an engineer. A software engineer." }, // GUESS: kind of engineer
         { speaker: "Mehmet", text: "Çok güzel! Nerede çalışıyorsunuz?", meaning: "Very nice! Where do you work?" },
-        { speaker: "Lucius", text: "Kuala Lumpur'da, bir şirkette.", meaning: "In Kuala Lumpur, at a company." }, // GUESS: city
+        { speaker: "Lucius", text: "Penang'da, bir şirkette.", meaning: "In Penang, at a company." },
         { speaker: "Mehmet", text: "Ben de mühendisim. Ankara'da çalışıyorum.", meaning: "I'm an engineer too. I work in Ankara." },
       ],
       questions: [
         { q: "What kind of engineer is Lucius?", options: ["Civil", "Software", "Electrical", "Mechanical"], answer: 1 },
-        { q: "Where does Mehmet work?", options: ["Istanbul", "Kuala Lumpur", "Ankara", "Izmir"], answer: 2 },
+        { q: "Where does Mehmet work?", options: ["Istanbul", "Penang", "Ankara", "Izmir"], answer: 2 },
         { q: "What does «Ben de» mean?", options: ["Me too", "Not me", "Me first", "I am not"], answer: 0 },
       ],
     },
