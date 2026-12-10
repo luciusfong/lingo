@@ -1,4 +1,4 @@
-export type LangCode = "ko" | "ru";
+export type LangCode = "ko" | "ru" | "tr";
 
 export interface Phrase {
   id: string;
