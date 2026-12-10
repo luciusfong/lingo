@@ -7,9 +7,10 @@ android {
         applicationId "com.luciusfong.lingo"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        // CI passes the run number so each new APK installs over the previous one.
-        versionCode((System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger())
-        versionName "0.1.${System.getenv("GITHUB_RUN_NUMBER") ?: "0"}"
+        // The release workflow passes VERSION_CODE / VERSION_NAME worked out from the git tag
+        // (v1.2.3 -> 10203 / "1.2.3"). Other CI builds fall back to the run number.
+        versionCode((System.getenv("VERSION_CODE") ?: System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger())
+        versionName(System.getenv("VERSION_NAME") ?: "0.1.${System.getenv("GITHUB_RUN_NUMBER") ?: "0"}")
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -26,6 +27,16 @@ android {
             keyAlias "androiddebugkey"
             keyPassword "android"
         }
+        // Private release key. The release workflow decodes it from repo secrets into a temp
+        // file and passes its path and passwords in these variables; it is never committed.
+        if (System.getenv("LINGO_KEYSTORE_FILE")) {
+            release {
+                storeFile file(System.getenv("LINGO_KEYSTORE_FILE"))
+                storePassword System.getenv("LINGO_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("LINGO_KEY_ALIAS")
+                keyPassword System.getenv("LINGO_KEY_PASSWORD")
+            }
+        }
     }
     buildTypes {
         debug {
@@ -34,6 +45,9 @@ android {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            if (System.getenv("LINGO_KEYSTORE_FILE")) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 }

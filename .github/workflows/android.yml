@@ -1,12 +1,16 @@
-name: Build Android APK
+name: Android build check
+
+# Builds the APK on every pull request and push to main so a broken Android build shows up
+# before release. Nothing is published here: releases come from release.yml when a v* tag is pushed.
 
 on:
+  pull_request:
   push:
     branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: android-${{ github.ref }}
@@ -29,38 +33,36 @@ jobs:
           java-version: 21
           cache: gradle
 
-      # ubuntu-latest ships with the Android SDK (ANDROID_HOME), so no SDK setup step is needed.
-      - name: Check Android SDK
-        run: echo "ANDROID_HOME=$ANDROID_HOME" && ls "$ANDROID_HOME/platforms" | tail -3
-
       - run: npm ci
+      - run: npm test
       - run: npm run build
       - run: npx cap sync android
 
-      - name: Assemble APK
-        working-directory: android
-        run: ./gradlew assembleDebug --no-daemon --stacktrace
+      # A throwaway key, made fresh each run, so the release signing setup is exercised
+      # without needing the real key (which pull requests from forks can't see anyway).
+      - name: Make throwaway signing key
+        run: |
+          keytool -genkeypair -noprompt -keystore "$RUNNER_TEMP/check.jks" -alias check \
+            -keyalg RSA -keysize 2048 -validity 1 -storepass checkpass -keypass checkpass \
+            -dname "CN=Lingo CI check"
 
-      - name: Rename APK
+      - name: Assemble debug and release APKs
+        working-directory: android
+        env:
+          LINGO_KEYSTORE_FILE: ${{ runner.temp }}/check.jks
+          LINGO_KEYSTORE_PASSWORD: checkpass
+          LINGO_KEY_ALIAS: check
+          LINGO_KEY_PASSWORD: checkpass
+        run: ./gradlew assembleDebug assembleRelease --no-daemon --stacktrace
+
+      - name: Collect debug APK
         run: |
           mkdir -p out
-          cp android/app/build/outputs/apk/debug/app-debug.apk "out/lingo-0.1.${{ github.run_number }}.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "out/lingo-check-${{ github.run_number }}-debug.apk"
 
+      # Handy for trying a change on a phone before it's released. Kept for 14 days.
       - uses: actions/upload-artifact@v4
         with:
-          name: lingo-apk
+          name: lingo-debug-apk
           path: out/*.apk
-
-      - name: Publish release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: apk-${{ github.run_number }}
-          name: Lingo for Android 0.1.${{ github.run_number }}
-          target_commitish: ${{ github.sha }}
-          make_latest: true
-          files: out/*.apk
-          body: |
-            Android build of commit ${{ github.sha }}.
-
-            Install: download the APK on your phone, open it, and allow installing from this source when asked.
-            Later builds install over this one and keep your progress.
+          retention-days: 14
