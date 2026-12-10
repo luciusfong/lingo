@@ -41,7 +41,7 @@ export const turkish: Language = {
 
     { id: "tr-whatjob", theme: "Work", text: "Ne iş yapıyorsunuz?", roman: "neh ish ya-puh-yor-soo-nooz?", meaning: "What do you do (for work)?" },
     { id: "tr-company", theme: "Work", text: "Bir şirkette çalışıyorum", roman: "beer sheer-ket-teh cha-luh-shuh-yo-room", meaning: "I work at a company" },
-    { id: "tr-software", theme: "Work", text: "Yazılım mühendisiyim", roman: "ya-zuh-luhm mew-hen-dee-see-yim", meaning: "I'm a software engineer" }, // GUESS: kind of engineer
+    { id: "tr-production", theme: "Work", text: "Üretim ve BT mühendisiyim", roman: "ew-reh-tim veh beh-teh mew-hen-dee-see-yim", meaning: "I'm a production and IT engineer", note: "BT (bilgi teknolojileri) is Turkish for IT." },
     { id: "tr-busy", theme: "Work", text: "Çok işim var", roman: "chok ee-shim var", meaning: "I have a lot of work" },
     { id: "tr-meeting", theme: "Work", text: "Toplantım var", roman: "top-lan-tuhm var", meaning: "I have a meeting" },
 
@@ -196,13 +196,13 @@ export const turkish: Language = {
       setting: "At a conference",
       lines: [
         { speaker: "Mehmet", text: "Ne iş yapıyorsunuz?", meaning: "What do you do?" },
-        { speaker: "Lucius", text: "Mühendisim. Yazılım mühendisiyim.", meaning: "I'm an engineer. A software engineer." }, // GUESS: kind of engineer
+        { speaker: "Lucius", text: "Mühendisim. Üretim ve BT mühendisiyim.", meaning: "I'm an engineer. A production and IT engineer." },
         { speaker: "Mehmet", text: "Çok güzel! Nerede çalışıyorsunuz?", meaning: "Very nice! Where do you work?" },
         { speaker: "Lucius", text: "Penang'da, bir şirkette.", meaning: "In Penang, at a company." },
         { speaker: "Mehmet", text: "Ben de mühendisim. Ankara'da çalışıyorum.", meaning: "I'm an engineer too. I work in Ankara." },
       ],
       questions: [
-        { q: "What kind of engineer is Lucius?", options: ["Civil", "Software", "Electrical", "Mechanical"], answer: 1 },
+        { q: "What kind of engineer is Lucius?", options: ["Civil", "Production and IT", "Electrical", "Software"], answer: 1 },
         { q: "Where does Mehmet work?", options: ["Istanbul", "Penang", "Ankara", "Izmir"], answer: 2 },
         { q: "What does «Ben de» mean?", options: ["Me too", "Not me", "Me first", "I am not"], answer: 0 },
       ],
