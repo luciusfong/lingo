@@ -1,5 +1,7 @@
 import type { Language } from "../data/types";
 import { streak, type LangProgress } from "../lib/progress";
+import { levelTests } from "../data/tests";
+import { CHECK_PASS, overall, themesOf } from "../lib/tests";
 import { describeDay, dueCount, nextDue } from "../lib/review";
 
 export function ProgressView({ lang, progress, onReset }: { lang: Language; progress: LangProgress; onReset: () => void }) {
@@ -12,6 +14,8 @@ export function ProgressView({ lang, progress, onReset }: { lang: Language; prog
   const due = dueCount(lang, progress);
   const upcoming = nextDue(lang, progress);
   const scheduled = Object.keys(progress.review).length;
+
+  const themes = themesOf(lang);
 
   const rows: [string, string, string][] = [
     [
@@ -26,6 +30,11 @@ export function ProgressView({ lang, progress, onReset }: { lang: Language; prog
     ["Comprehension", `${dialoguesDone} of ${lang.dialogues.length}`, "conversations fully understood"],
     [lang.script, pct(progress.letters.correct, progress.letters.total), `of ${progress.letters.total} sounds recognised`],
     ["Writing", pct(progress.writing.correct, progress.writing.total), `of ${progress.writing.total} letters and words written well`],
+    [
+      "Tests",
+      `${themes.filter((t) => (progress.checks[t]?.best ?? 0) >= CHECK_PASS).length} of ${themes.length}`,
+      `topic checks passed. ${levelTests[lang.code].title}: ${overall(levelTests[lang.code], progress.tests).text}`,
+    ],
     ["Streak", `${streak(progress.days)} ${streak(progress.days) === 1 ? "day" : "days"}`, `${progress.days.length} days practised in total`],
   ];
 
