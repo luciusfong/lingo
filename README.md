@@ -12,6 +12,7 @@ A small web app for practising **speaking, listening and comprehension** in Kore
 | **Understand** | Short conversations (café, meeting someone, directions) played with two voices. Listen first, reveal the transcript or English only if needed, then answer questions. |
 | **Hangul / Cyrillic** | Letter chart you can tap to hear, plus a sound quiz. |
 | **Write** | Only on touch screens (phones, tablets, the Android app, touch or pen PCs). Draw letters and short words with a finger or stylus, tracing a grey guide or from memory, one square per character. Each square is scored on how much of the letter you covered and how much ink stayed on it, with missed parts shown in red. Stroke order is not checked yet. |
+| **Test** | Topic checks (a quick quiz per topic) and timed practice tests: Russian follows TORFL A1, Korean follows the paper TOPIK I, and Turkish covers the four TYS skills at A1. Each part can be retaken on its own, and "Study next" lists what you missed. Writing and speaking are marked by you against a sample. The questions are original, not past papers. |
 | **Progress** | Phrases said clearly, listening accuracy, conversations understood, practice streak. |
 
 ## Offline use
@@ -105,4 +106,6 @@ The first release-signed APK can't install over the older debug-signed builds (`
 
 ## Adding content
 
-All lessons live in `src/data/korean.ts`, `src/data/russian.ts` and `src/data/turkish.ts`: phrases, letters and dialogues with questions. To add a language, copy one of those files, fill it in, add its code to `LangCode` in `src/data/types.ts`, register it in `src/data/index.ts`, and add an empty entry for it in `src/lib/progress.ts`.
+Practice tests live in `src/data/tests/`, one file per language. In each question the correct answer comes first; options are shuffled when a test starts.
+
+All lessons live in `src/data/korean.ts`, `src/data/russian.ts` and `src/data/turkish.ts`: phrases, letters and dialogues with questions. To add a language, copy one of those files, fill it in, add its code to `LangCode` in `src/data/types.ts`, register it in `src/data/index.ts`, add an empty entry for it in `src/lib/progress.ts`, and add a practice test in `src/data/tests/`.

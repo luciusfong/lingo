@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { languageList, languages, type LangCode } from "./data";
 import { useProgress } from "./lib/progress";
 import { canSpeak, isNative, loadVoices, openVoiceInstall, recognitionSupported, ttsSupported, voicesFor, type Voice } from "./lib/speech";
@@ -9,12 +9,13 @@ import { Understand } from "./components/Understand";
 import { Letters } from "./components/Letters";
 import { Write } from "./components/Write";
 import { ProgressView } from "./components/Progress";
+import { Test } from "./components/Test";
 import { Review } from "./components/Review";
 import { dueCount } from "./lib/review";
 import { useTouchCapable } from "./lib/touch";
 import { GuitarCourse, isGuitarTab, type GuitarTab } from "./guitar/GuitarCourse";
 
-type Tab = "review" | "speak" | "listen" | "understand" | "letters" | "write" | "progress";
+type Tab = "review" | "speak" | "listen" | "understand" | "letters" | "write" | "test" | "progress";
 
 const tabLabels: Record<Tab, string> = {
   review: "Review",
@@ -23,6 +24,7 @@ const tabLabels: Record<Tab, string> = {
   understand: "Understand",
   letters: "Letters",
   write: "Write",
+  test: "Test",
   progress: "Progress",
 };
 
@@ -76,6 +78,7 @@ export default function App() {
   const [voicesLoaded, setVoicesLoaded] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const { progress, update, reset } = useProgress();
+  const tabsRef = useRef<HTMLElement>(null);
   const touch = useTouchCapable();
   const lang = languages[code];
   const voice = voiceSettings[code];
@@ -106,6 +109,13 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem("lingo.voice", JSON.stringify(voiceSettings));
   }, [voiceSettings]);
+
+  // The tab row scrolls sideways on phones; keep the current tab in view.
+  useEffect(() => {
+    const row = tabsRef.current;
+    const current = row?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (row && current) row.scrollLeft = current.offsetLeft - row.offsetLeft - (row.clientWidth - current.offsetWidth) / 2;
+  }, [course, code, tab]);
 
   const go = (next: Partial<{ lang: LangCode; tab: Tab }>) =>
     setRoute((r) => ({
@@ -201,7 +211,7 @@ export default function App() {
 
       {course !== "gt" && (
         <>
-          <nav className="tabs" aria-label="Practice">
+          <nav className="tabs" aria-label="Practice" ref={tabsRef}>
             {(Object.keys(tabLabels) as Tab[])
               .filter((t) => t !== "write" || touch || tab === "write")
               .map((t) => (
@@ -237,6 +247,7 @@ export default function App() {
             {tab === "understand" && <Understand key={code} {...moduleProps} />}
             {tab === "letters" && <Letters key={code} {...moduleProps} />}
             {tab === "write" && <Write key={code} {...moduleProps} />}
+            {tab === "test" && <Test key={code} {...moduleProps} />}
             {tab === "progress" && <ProgressView lang={lang} progress={progress[code]} onReset={() => reset(code)} />}
           </main>
         </>
