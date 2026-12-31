@@ -1,4 +1,5 @@
-export type LangCode = "ko" | "ru" | "tr";
+export type LangCode =
+  | "ko" | "ru" | "tr" | "ar" | "bn" | "bo" | "de" | "el" | "es" | "fr" | "hi" | "hu" | "la" | "th" | "tl";
 
 export interface Phrase {
   id: string;
@@ -49,6 +50,12 @@ export interface Language {
   phrases: Phrase[];
   letters: Letter[];
   dialogues: Dialogue[];
+  /** No device or browser can speak or recognise this language, so it is practised by reading and self-marking. */
+  noSpeech?: boolean;
+  /** The letters are word roots: `char` is the root, `sound` its meaning, `example` an English word built on it. */
+  roots?: boolean;
+  /** Tag of a language whose voice reads this one acceptably when it has no voice of its own. */
+  fallbackVoice?: string;
   /** Where to install a voice if the device has none. */
   voiceHelp: string;
 }

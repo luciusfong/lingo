@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ModuleProps, SpeakerIcon, say } from "./common";
 import type { Language } from "../data/types";
+import { graphemes } from "../lib/text";
 import {
   INK_WIDTH,
   PASS_SCORE,
@@ -30,7 +31,8 @@ function letterItems(lang: Language): WriteItem[] {
   return lang.letters.map((l) => {
     // Alphabets with cases: practise the capital and the small letter.
     // Locale-aware so Turkish I pairs with ı and İ with i.
-    const cells = lang.code === "ko" ? [l.char] : [l.char, l.char.toLocaleLowerCase(lang.bcp47)];
+    const small = l.char.toLocaleLowerCase(lang.bcp47);
+    const cells = small === l.char ? [l.char] : [l.char, small];
     return { id: `l:${l.char}`, cells, prompt: l.sound, speak: l.example };
   });
 }
@@ -39,8 +41,11 @@ function wordItems(lang: Language): WriteItem[] {
   const out: WriteItem[] = [];
   const seen = new Set<string>();
   const add = (id: string, text: string, prompt: string) => {
-    const clean = text.replace(/[.,!?;:«»]/g, "").trim();
-    const cells = Array.from(clean).filter((c) => c !== " ");
+    const clean = text.replace(/[.,!?;:«»¿¡؟،؛।།'’]/g, "").trim();
+    // Tibetan syllable dots aren't written on their own. Arabic letters join, so a word is one square.
+    const letters = graphemes(clean.replace(/་/g, "")).filter((c) => c !== " ");
+    if (lang.code === "ar" && (clean.includes(" ") || letters.length > MAX_WORD_CELLS)) return;
+    const cells = lang.code === "ar" ? [clean] : letters;
     if (cells.length < 1 || cells.length > MAX_WORD_CELLS || seen.has(clean)) return;
     if (lang.code === "ko" && cells.length < 2) return; // single syllables are covered by letters
     seen.add(clean);
@@ -53,8 +58,12 @@ function wordItems(lang: Language): WriteItem[] {
 
 function guideFont(lang: Language) {
   if (lang.code === "ko") return `"Noto Sans KR", sans-serif`;
-  if (lang.code === "tr") return `"Noto Sans", sans-serif`; // Golos Text has no breve on Ğ
-  return `"Golos Text", "Noto Sans", sans-serif`;
+  if (lang.code === "ru") return `"Golos Text", "Noto Sans", sans-serif`;
+  if (lang.code === "th") return `"Noto Sans Thai Looped", sans-serif`;
+  if (lang.code === "bo") return `"Noto Serif Tibetan", serif`;
+  if (lang.code === "ar") return `"Noto Naskh Arabic", serif`;
+  if (lang.code === "bn") return `"Noto Sans Bengali", sans-serif`;
+  return `"Noto Sans", sans-serif`; // Latin letters with accents, Greek and Hindi
 }
 
 function useLocalFlag(key: string, initial: boolean) {
@@ -177,9 +186,11 @@ export function Write({ lang, voice, progress, update }: ModuleProps) {
             </span>
           ) : null}
           <span className="meaning">{mode === "letters" ? `Sound: ${item.prompt}` : item.prompt}</span>
-          <button className="btn btn-quiet" onClick={() => say(lang, voice, item.speak, { slow: true })}>
-            <SpeakerIcon /> Hear it
-          </button>
+          {!lang.noSpeech && (
+            <button className="btn btn-quiet" onClick={() => say(lang, voice, item.speak, { slow: true })}>
+              <SpeakerIcon /> Hear it
+            </button>
+          )}
         </div>
 
         {item.cells.length > 1 && (

@@ -13,20 +13,22 @@ interface Round {
 function newRound(pool: Phrase[], last?: Phrase): Round {
   const candidates = pool.filter((p) => p !== last);
   const phrase = candidates[Math.floor(Math.random() * candidates.length)];
-  return { phrase, options: shuffle([phrase, ...pickDistractors(pool, phrase, 3)]) };
+  return { phrase, options: shuffle([phrase, ...pickDistractors(pool, phrase, 3, (p) => p.meaning === phrase.meaning)]) };
 }
 
 export function Listen({ lang, voice, progress, update }: ModuleProps) {
   const [mode, setMode] = useState<Mode>("meaning");
   const [round, setRound] = useState<Round>(() => newRound(lang.phrases));
   const [picked, setPicked] = useState<string | null>(null);
-  const [started, setStarted] = useState(false);
+  // With no voice for the language, this is reading practice and the phrase is on screen from the start.
+  const reading = !!lang.noSpeech;
+  const [started, setStarted] = useState(reading);
   const [session, setSession] = useState({ correct: 0, total: 0 });
 
   useEffect(() => {
     setRound(newRound(lang.phrases));
     setPicked(null);
-    setStarted(false);
+    setStarted(reading);
     setSession({ correct: 0, total: 0 });
   }, [lang.code]);
 
@@ -67,7 +69,7 @@ export function Listen({ lang, voice, progress, update }: ModuleProps) {
           What does it mean?
         </button>
         <button role="tab" className="chip" aria-selected={mode === "script"} onClick={() => setMode("script")}>
-          Which one did you hear?
+          {reading ? "Which one is it?" : "Which one did you hear?"}
         </button>
       </div>
 
@@ -79,14 +81,20 @@ export function Listen({ lang, voice, progress, update }: ModuleProps) {
           {all.total > 0 && <span>All time {Math.round((all.correct / all.total) * 100)}%</span>}
         </div>
 
-        <div className="listen-hero">
-          <button className="btn btn-big" onClick={() => play()} aria-label="Play the phrase">
-            <SpeakerIcon /> {started ? "Play again" : "Play"}
-          </button>
-          <button className="btn btn-quiet" onClick={() => play(true)}>
-            Slowly
-          </button>
-        </div>
+        {!reading ? (
+          <div className="listen-hero">
+            <button className="btn btn-big" onClick={() => play()} aria-label="Play the phrase">
+              <SpeakerIcon /> {started ? "Play again" : "Play"}
+            </button>
+            <button className="btn btn-quiet" onClick={() => play(true)}>
+              Slowly
+            </button>
+          </div>
+        ) : mode === "meaning" ? (
+          !picked && <CharGrid text={round.phrase.text} lang={lang} size="md" />
+        ) : (
+          <p className="review-prompt">{round.phrase.roman}</p>
+        )}
 
         {started && (
           <div className={`options${mode === "script" ? " options-script" : ""}`}>

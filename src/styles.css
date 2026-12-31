@@ -11,7 +11,8 @@
   --good-bg: #dcefe3;
   --miss-bg: #f6dcd9;
   --radius: 6px;
-  --sans: "Golos Text", "Noto Sans KR", system-ui, sans-serif;
+  --scripts: "Noto Sans Thai Looped", "Noto Serif Tibetan", "Noto Naskh Arabic", "Noto Sans Bengali", "Noto Sans";
+  --sans: "Golos Text", "Noto Sans KR", var(--scripts), system-ui, sans-serif;
   --script: "Noto Serif KR", "PT Serif", Georgia, serif;
   color-scheme: light;
 }
@@ -48,13 +49,29 @@ select {
   font-family: var(--script);
 }
 
-/* Golos Text draws Ğ/ğ without the breve, so the Turkish course uses Noto Sans throughout. */
-.lang-tr {
+/* Golos Text draws Ğ/ğ without the breve and has no Greek, so these courses use Noto Sans throughout. */
+.app:is(.lang-tr, .lang-de, .lang-el, .lang-es, .lang-fr, .lang-hi, .lang-hu, .lang-la, .lang-tl) {
   --sans: "Noto Sans", system-ui, sans-serif;
   font-family: var(--sans);
 }
-[lang="tr-TR"] {
+:is([lang="tr-TR"], [lang="de-DE"], [lang="el-GR"], [lang="es-ES"], [lang="fr-FR"], [lang="hi-IN"], [lang="hu-HU"], [lang="la"], [lang="fil-PH"]) {
   font-family: "Noto Sans", system-ui, sans-serif;
+}
+/* Letters with loops, the form beginners are taught to read. */
+[lang="th-TH"] {
+  font-family: "Noto Sans Thai Looped", system-ui, sans-serif;
+}
+[lang="bo-CN"] {
+  font-family: "Noto Serif Tibetan", serif;
+  line-height: 1.7;
+}
+[lang="bn-BD"] {
+  font-family: "Noto Sans Bengali", system-ui, sans-serif;
+}
+[lang="ar-SA"] {
+  font-family: "Noto Naskh Arabic", serif;
+  direction: rtl;
+  unicode-bidi: isolate;
 }
 
 .app {
@@ -100,27 +117,16 @@ select {
   letter-spacing: -0.01em;
 }
 
-.lang-switch {
-  display: flex;
+.course-select {
+  min-width: 0;
+  max-width: 100%;
+  padding: 8px 14px;
   border: 1px solid var(--grid);
   border-radius: 999px;
-  padding: 3px;
   background: #fff;
-}
-
-.lang-btn {
-  border: 0;
-  background: transparent;
-  white-space: nowrap;
-  padding: 6px 16px;
-  border-radius: 999px;
-  cursor: pointer;
   font-size: 15px;
-}
-
-.lang-btn[aria-checked="true"] {
-  background: var(--ink);
-  color: var(--paper);
+  cursor: pointer;
+  text-overflow: ellipsis;
 }
 
 .settings {
@@ -444,6 +450,16 @@ select {
   font-size: calc(var(--cell) * 0.62);
   font-weight: 500;
   line-height: 1;
+}
+
+/* Whole Arabic words, Tibetan syllables and Hindi or Bengali conjuncts can be wider than a square. */
+:is([lang="ar-SA"], [lang="bo-CN"], [lang="hi-IN"], [lang="bn-BD"]) .cell:not(.cell-space, .cell-punct) {
+  width: auto;
+  min-width: var(--cell);
+  padding: 0 calc(var(--cell) * 0.14);
+}
+[lang="bo-CN"] .cell {
+  font-size: calc(var(--cell) * 0.46);
 }
 
 .cell-space {
@@ -773,9 +789,22 @@ select {
   color: var(--paper);
 }
 
+/* Letter groups and word roots. */
+.letter-big.long {
+  width: auto;
+  min-width: 140px;
+  padding: 0 20px;
+  font-size: 56px;
+}
+
 .letter-char {
   font-size: 32px;
   line-height: 1.1;
+}
+
+.letter-char.long {
+  font-size: 20px;
+  line-height: 1.76;
 }
 
 .letter-sound {
@@ -864,9 +893,6 @@ select {
   }
   .wordmark {
     display: none;
-  }
-  .lang-btn {
-    padding: 6px 12px;
   }
   .settings-btn {
     padding: 8px 12px;
@@ -1051,16 +1077,5 @@ select {
 @media (max-width: 760px) {
   .write-toggle {
     margin-left: 0;
-  }
-}
-
-/* Four courses in the switch: tighten it on small phones so labels stay on one line. */
-@media (max-width: 440px) {
-  .lang-btn {
-    padding: 6px 8px;
-    font-size: 14px;
-  }
-  .settings-btn {
-    padding: 8px 10px;
   }
 }

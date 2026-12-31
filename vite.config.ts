@@ -12,7 +12,7 @@ export default defineConfig({
   },
   plugins: [
     react(),
-    fontLicences(["golos-text", "noto-sans", "noto-sans-kr", "noto-serif-kr", "pt-serif"]),
+    fontLicences(["golos-text", "noto-naskh-arabic", "noto-sans", "noto-sans-bengali", "noto-sans-kr", "noto-sans-thai-looped", "noto-serif-kr", "noto-serif-tibetan", "pt-serif"]),
     // Builds sw.js, which saves the website for offline use. src/lib/offline.ts registers it.
     VitePWA({
       manifest: false,

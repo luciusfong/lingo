@@ -52,15 +52,25 @@ export async function loadVoices(): Promise<Voice[]> {
 }
 
 function matchesLang(v: Voice, bcp47: string) {
-  return v.lang.toLowerCase().replace("_", "-").startsWith(bcp47.slice(0, 2).toLowerCase());
+  const [have] = v.lang.toLowerCase().split(/[-_]/);
+  const [want] = bcp47.toLowerCase().split("-");
+  if (want === "fil") return ["fil", "tl", "tgl"].includes(have); // Tagalog, not Finnish ("fi")
+  // Some Android engines report three-letter codes, such as "kor" for "ko".
+  return have === want || (have.length === 3 && have.startsWith(want));
 }
 
-export function voicesFor(bcp47: string): Voice[] {
-  return allVoices.filter((v) => matchesLang(v, bcp47)).sort((a, b) => Number(b.localService) - Number(a.localService));
+/** Voices for a language, the same region and on-device ones first; if it has none, the fallback language's. */
+export function voicesFor(bcp47: string, fallback?: string): Voice[] {
+  const region = (v: Voice) => Number(v.lang.toLowerCase().replace("_", "-") === bcp47.toLowerCase());
+  const own = allVoices
+    .filter((v) => matchesLang(v, bcp47))
+    .sort((a, b) => region(b) - region(a) || Number(b.localService) - Number(a.localService));
+  return own.length || !fallback ? own : voicesFor(fallback);
 }
 
 /** Whether the device can speak this language at all. */
-export async function canSpeak(bcp47: string): Promise<boolean> {
+export async function canSpeak(bcp47: string, fallback?: string): Promise<boolean> {
+  if (fallback && (await canSpeak(fallback))) return true;
   if (isNative) {
     try {
       const { supported } = await TextToSpeech.isLanguageSupported({ lang: bcp47 });
@@ -82,15 +92,18 @@ export interface SpeakOptions {
   rate?: number;
   pitch?: number;
   voiceURI?: string | null;
+  /** Language to read in when there is no voice for `lang`. */
+  fallback?: string;
 }
 
 export async function speak(text: string, opts: SpeakOptions): Promise<void> {
   if (isNative) {
     const idx = opts.voiceURI ? allVoices.findIndex((v) => v.voiceURI === opts.voiceURI) : -1;
     try {
+      const lang = opts.fallback && !(await canSpeak(opts.lang)) ? opts.fallback : opts.lang;
       await TextToSpeech.speak({
         text,
-        lang: opts.lang,
+        lang,
         rate: opts.rate ?? 1,
         pitch: opts.pitch ?? 1,
         volume: 1,
@@ -108,10 +121,13 @@ export async function speak(text: string, opts: SpeakOptions): Promise<void> {
     u.rate = opts.rate ?? 1;
     u.pitch = opts.pitch ?? 1;
     const native = synth.getVoices();
-    const candidates = voicesFor(opts.lang);
+    const candidates = voicesFor(opts.lang, opts.fallback);
     const chosen = candidates.find((v) => v.voiceURI === opts.voiceURI) ?? candidates[0];
     const voice = chosen && native.find((v) => v.voiceURI === chosen.voiceURI);
-    if (voice) u.voice = voice;
+    if (voice) {
+      u.voice = voice;
+      u.lang = voice.lang;
+    }
     u.onend = () => resolve();
     u.onerror = () => resolve();
     synth.speak(u);

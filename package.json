@@ -1,7 +1,7 @@
 {
   "name": "lingo",
   "version": "0.1.0",
-  "description": "Practise speaking, listening and comprehension in Korean and Russian",
+  "description": "Practise speaking, listening and comprehension in fifteen languages",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
@@ -22,9 +22,13 @@
     "@capacitor/android": "^8.6.3",
     "@capacitor/core": "^8.6.3",
     "@fontsource/golos-text": "^6.0.1",
+    "@fontsource/noto-naskh-arabic": "^6.0.1",
     "@fontsource/noto-sans": "^6.0.2",
+    "@fontsource/noto-sans-bengali": "^6.0.1",
     "@fontsource/noto-sans-kr": "^6.0.1",
+    "@fontsource/noto-sans-thai-looped": "^6.0.1",
     "@fontsource/noto-serif-kr": "^6.0.1",
+    "@fontsource/noto-serif-tibetan": "^6.0.1",
     "@fontsource/pt-serif": "^6.0.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"

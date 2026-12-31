@@ -24,8 +24,8 @@ export function ProgressView({ lang, progress, onReset }: { lang: Language; prog
     ["Speaking", `${clear} of ${lang.phrases.length}`, `phrases said clearly (85% or more); ${tried} tried`],
     ["Listening", pct(progress.listen.correct, progress.listen.total), `of ${progress.listen.total} phrases understood`],
     ["Comprehension", `${dialoguesDone} of ${lang.dialogues.length}`, "conversations fully understood"],
-    [lang.script, pct(progress.letters.correct, progress.letters.total), `of ${progress.letters.total} sounds recognised`],
-    ["Writing", pct(progress.writing.correct, progress.writing.total), `of ${progress.writing.total} letters and words written well`],
+    [lang.script, pct(progress.letters.correct, progress.letters.total), `of ${progress.letters.total} ${lang.roots ? "roots" : "sounds"} recognised`],
+    ...(lang.roots ? [] : [["Writing", pct(progress.writing.correct, progress.writing.total), `of ${progress.writing.total} letters and words written well`] as [string, string, string]]),
     ["Streak", `${streak(progress.days)} ${streak(progress.days) === 1 ? "day" : "days"}`, `${progress.days.length} days practised in total`],
   ];
 

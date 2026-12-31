@@ -7,7 +7,15 @@ export function normalize(s: string): string {
     // Turkish İ lower-cases to i + a combining dot; drop the dot so it matches a plain i.
     .replace(/\u0307/g, "")
     .replace(/ё/g, "е")
-    .replace(/[\s.,!?;:'"«»“”‘’()\-–—…]/g, "");
+    .replace(/ς/g, "σ")
+    // Arabic: recognisers vary on vowel marks, hamza seats and look-alike endings.
+    .replace(/[\u064b-\u0652\u0670\u0640]/g, "")
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ة/g, "ه")
+    // Hindi and Bengali: the dot under a letter is often left out.
+    .replace(/[\u093c\u09bc\u200c\u200d]/g, "")
+    .replace(/[\s.,!?;:'"«»“”‘’()\-–—…¿¡؟،؛।་།]/g, "");
 }
 
 function levenshtein(a: string, b: string): number {
@@ -46,16 +54,15 @@ export function bestMatch(target: string, alternatives: string[]): { text: strin
 }
 
 /**
- * For each character of the target, whether it was heard (via LCS over
- * normalised characters). Punctuation and spaces are always marked as heard.
+ * For each piece of the target (one square on screen), whether it was heard, via LCS over
+ * normalised characters. A piece of several characters, such as an Arabic word, counts when at
+ * least three quarters of it was heard. Punctuation and spaces are always marked as heard.
  */
-export function markTarget(target: string, heard: string): { ch: string; ok: boolean }[] {
-  const chars = Array.from(target);
+export function markTarget(chars: string[], heard: string): { ch: string; ok: boolean }[] {
   const keyIdx: number[] = [];
   const keys: string[] = [];
   chars.forEach((c, i) => {
-    const n = normalize(c);
-    if (n) {
+    for (const n of Array.from(normalize(c))) {
       keyIdx.push(i);
       keys.push(n);
     }
@@ -67,18 +74,23 @@ export function markTarget(target: string, heard: string): { ch: string; ok: boo
   for (let i = m - 1; i >= 0; i--)
     for (let j = n - 1; j >= 0; j--)
       dp[i][j] = keys[i] === h[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
-  const matched = new Set<number>();
+  const missed: number[] = chars.map(() => 0);
+  const total: number[] = chars.map(() => 0);
+  for (const k of keyIdx) {
+    missed[k]++;
+    total[k]++;
+  }
   let i = 0;
   let j = 0;
   while (i < m && j < n) {
     if (keys[i] === h[j]) {
-      matched.add(keyIdx[i]);
+      missed[keyIdx[i]]--;
       i++;
       j++;
     } else if (dp[i + 1][j] >= dp[i][j + 1]) i++;
     else j++;
   }
-  return chars.map((ch, idx) => ({ ch, ok: !normalize(ch) || matched.has(idx) }));
+  return chars.map((ch, idx) => ({ ch, ok: missed[idx] <= total[idx] / 4 }));
 }
 
 export function verdict(score: number): string {
