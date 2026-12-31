@@ -15,9 +15,10 @@ const progress = { tests: {}, checks: {} } as LangProgress;
 
 describe.each(languageList.map((l) => [l.name, l.code] as const))("%s test content", (_, code) => {
   const test = levelTests[code];
-  const groups = test.sections.flatMap((s) => (s.kind === "choice" ? s.groups : []));
+  const sections = test?.sections ?? [];
+  const groups = sections.flatMap((s) => (s.kind === "choice" ? s.groups : []));
   it("has unique ids", () => {
-    const ids = [...groups.flatMap((g) => g.questions.map((q) => q.id)), ...test.sections.map((s) => s.id)];
+    const ids = [...groups.flatMap((g) => g.questions.map((q) => q.id)), ...sections.map((s) => s.id)];
     expect(new Set(ids).size).toBe(ids.length);
     expect(new Set(groups.map((g) => g.id)).size).toBe(groups.length);
   });
@@ -32,14 +33,14 @@ describe.each(languageList.map((l) => [l.name, l.code] as const))("%s test conte
   });
   it("describes every skill it uses, and uses every skill it describes", () => {
     const used = new Set(
-      test.sections.flatMap((s) =>
+      sections.flatMap((s) =>
         s.kind === "choice" ? s.groups.flatMap((g) => g.questions.map((q) => q.skill)) : (s.kind === "writing" ? s.checklist : s.tasks).map((x) => x.skill),
       ),
     );
-    expect([...used].sort()).toEqual(Object.keys(test.skills).sort());
+    expect([...used].sort()).toEqual(Object.keys(test?.skills ?? {}).sort());
   });
   it("has writing samples that meet their own minimum", () => {
-    for (const s of test.sections)
+    for (const s of sections)
       if (s.kind === "writing") {
         const c = countText(s.sample);
         expect(c.sentences).toBeGreaterThanOrEqual(s.minSentences);
@@ -55,6 +56,7 @@ describe.each(languageList.map((l) => [l.name, l.code] as const))("%s test conte
         const seen = check.map((g) => `${g.prompt}|${g.text ?? g.questions[0].q ?? g.audio?.[0].text}`);
         expect(new Set(seen).size, `${theme} repeats`).toBe(seen.length);
         for (const g of check) {
+          if (lang.noSpeech) expect(g.audio).toBeUndefined();
           expect(g.questions[0].options.length).toBe(4);
           expect(new Set(g.questions[0].options).size, g.id).toBe(4);
         }

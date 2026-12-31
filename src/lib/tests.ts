@@ -222,7 +222,9 @@ export function buildCheck(lang: Language, theme: string, rng: Rng = Math.random
       if (wrong.every((w) => w.text !== x.text && w.meaning !== x.meaning)) wrong.push(x);
     }
     // For a repeated phrase the second round shifts the mode, so it is never the same question twice.
-    const mode = (i + (i >= own.length && own.length % 3 === 0 ? 1 : 0)) % 3;
+    // A language with no voice has no listening questions, so its phrases take turns between two modes.
+    const modes = lang.noSpeech ? 2 : 3;
+    const mode = (i + (i >= own.length && own.length % modes === 0 ? 1 : 0)) % modes;
     const id = `${p.id}-${i}`;
     const base = { id, skill: theme };
     const meanings = [p, ...wrong].map((x) => x.meaning);

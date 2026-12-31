@@ -39,7 +39,7 @@ interface Route {
   guitarTab: GuitarTab;
 }
 
-const isLang = (x: string | null | undefined): x is LangCode => x === "ko" || x === "ru" || x === "tr";
+const isLang = (x: string | null | undefined): x is LangCode => !!x && Object.hasOwn(languages, x);
 
 function readHash(): Route {
   const [, l, t] = window.location.hash.split("/");
@@ -54,11 +54,10 @@ function readHash(): Route {
 }
 
 function loadVoiceSettings(): Record<LangCode, VoiceSettings> {
-  const defaults: Record<LangCode, VoiceSettings> = {
-    ko: { rate: 0.9, voiceURI: null },
-    ru: { rate: 0.9, voiceURI: null },
-    tr: { rate: 0.9, voiceURI: null },
-  };
+  const defaults = Object.fromEntries(languageList.map((l) => [l.code, { rate: 0.9, voiceURI: null }])) as Record<
+    LangCode,
+    VoiceSettings
+  >;
   try {
     const raw = localStorage.getItem("lingo.voice");
     // Merge so settings saved before a language was added still cover every language.
@@ -71,7 +70,9 @@ function loadVoiceSettings(): Record<LangCode, VoiceSettings> {
 
 export default function App() {
   const [route, setRoute] = useState(readHash);
-  const { course, lang: code, tab, guitarTab } = route;
+  const { course, lang: code, guitarTab } = route;
+  // Word roots have no letters of their own to write.
+  const tab: Tab = route.tab === "write" && languages[code].roots ? "letters" : route.tab;
   const [voiceSettings, setVoiceSettings] = useState(loadVoiceSettings);
   const [voices, setVoices] = useState<Voice[]>([]);
   const [hasVoice, setHasVoice] = useState(true);
@@ -102,9 +103,9 @@ export default function App() {
     loadVoices().then(() => setVoicesLoaded(true));
   }, []);
   useEffect(() => {
-    setVoices(voicesFor(lang.bcp47));
-    if (voicesLoaded) canSpeak(lang.bcp47).then(setHasVoice);
-  }, [lang.bcp47, voicesLoaded]);
+    setVoices(voicesFor(lang.bcp47, lang.fallbackVoice));
+    if (voicesLoaded) canSpeak(lang.bcp47, lang.fallbackVoice).then(setHasVoice);
+  }, [lang, voicesLoaded]);
 
   useEffect(() => {
     localStorage.setItem("lingo.voice", JSON.stringify(voiceSettings));
@@ -132,14 +133,16 @@ export default function App() {
   const due = dueCount(lang, progress[code]);
 
   const warnings: string[] = [];
-  if (!ttsSupported) warnings.push("This browser can't speak text aloud, so listening practice won't work here.");
+  if (lang.noSpeech)
+    warnings.push(`Phones and browsers can't speak or recognise ${lang.name} yet, so this course has no audio. Use the pronunciation guides and mark yourself.`);
+  else if (!ttsSupported) warnings.push("This browser can't speak text aloud, so listening practice won't work here.");
   else if (voicesLoaded && !hasVoice)
     warnings.push(
       isNative
         ? `No ${lang.name} voice is installed on this phone, so audio may sound wrong. Use "Install voices" under Voice, then pick ${lang.name}.`
         : `No ${lang.name} voice is installed on this device, so audio may sound wrong. ${lang.voiceHelp}`,
     );
-  if (!recognitionSupported && (tab === "speak" || tab === "review"))
+  if (!lang.noSpeech && !recognitionSupported && (tab === "speak" || tab === "review"))
     warnings.push("Speech scoring needs Chrome or Edge. Here you can still record yourself and compare with the model.");
 
   return (
@@ -151,24 +154,24 @@ export default function App() {
           </span>
           <span className="wordmark">Lingo</span>
         </div>
-        <div className="lang-switch" role="radiogroup" aria-label="Course">
-          {languageList.map((l) => (
-            <button
-              key={l.code}
-              role="radio"
-              aria-checked={l.code === course}
-              className="lang-btn"
-              lang={l.bcp47}
-              onClick={() => go({ lang: l.code })}
-            >
-              {l.native}
-            </button>
-          ))}
-          <button role="radio" aria-checked={course === "gt"} className="lang-btn" onClick={() => goGuitar()}>
-            Guitar
-          </button>
-        </div>
-        {course !== "gt" && (
+        <select
+          className="course-select"
+          aria-label="Course"
+          value={course}
+          onChange={(e) => (isLang(e.target.value) ? go({ lang: e.target.value }) : goGuitar())}
+        >
+          <optgroup label="Languages">
+            {languageList.map((l) => (
+              <option key={l.code} value={l.code}>
+                {l.native === l.name ? l.name : `${l.name} · ${l.native}`}
+              </option>
+            ))}
+          </optgroup>
+          <optgroup label="Music">
+            <option value="gt">Guitar</option>
+          </optgroup>
+        </select>
+        {course !== "gt" && !lang.noSpeech && (
           <button className="btn btn-quiet settings-btn" aria-expanded={showSettings} onClick={() => setShowSettings((s) => !s)}>
             Voice
           </button>
@@ -177,7 +180,7 @@ export default function App() {
 
       {course === "gt" && <GuitarCourse tab={guitarTab} go={goGuitar} />}
 
-      {course !== "gt" && showSettings && (
+      {course !== "gt" && !lang.noSpeech && showSettings && (
         <div className="settings" role="group" aria-label="Voice settings">
           <label>
             Speed <span>{voice.rate.toFixed(2)}×</span>
@@ -213,7 +216,7 @@ export default function App() {
         <>
           <nav className="tabs" aria-label="Practice" ref={tabsRef}>
             {(Object.keys(tabLabels) as Tab[])
-              .filter((t) => t !== "write" || touch || tab === "write")
+              .filter((t) => t !== "write" || (!lang.roots && (touch || tab === "write")))
               .map((t) => (
                 <a
                   key={t}
@@ -225,7 +228,7 @@ export default function App() {
                     go({ tab: t });
                   }}
                 >
-                  {t === "letters" ? lang.script : tabLabels[t]}
+                  {t === "letters" ? lang.script : t === "listen" && lang.noSpeech ? "Read" : tabLabels[t]}
                   {t === "review" && due > 0 && (
                     <span className="tab-badge" aria-label={`${due} due`}>
                       {due}

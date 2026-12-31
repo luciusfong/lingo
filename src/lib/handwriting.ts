@@ -174,11 +174,13 @@ function canvasMask(w: number, h: number, draw: (ctx: CanvasRenderingContext2D) 
   return { w, h, data };
 }
 
-const isJamo = (text: string) => /^[\u3131-\u318e]$/.test(text);
+/** Scripts without capitals or a shared letter height: each piece is scaled to fill the square by itself. */
+const fillsSquare = (text: string) => /^[\u3131-\u318e]$|[\u0600-\u06ff\u0900-\u0fff]/.test(text);
 
 /**
  * Draws the target text centred in a w×h canvas; shared by the guide and the scorer so they line up.
- * A lone Hangul letter (jamo) is drawn small in fonts, so it is scaled up to fill the square.
+ * A lone Hangul letter (jamo) is drawn small in fonts, so it is scaled up to fill the square, and so are
+ * Arabic, Hindi, Bengali, Thai and Tibetan, whose marks above and below would otherwise run off it.
  * Other text keeps its font proportions, so small Cyrillic letters stay smaller than capitals;
  * it is centred on a reference capital or syllable, so it sits on a consistent baseline.
  */
@@ -190,7 +192,7 @@ export function drawGuideText(ctx: CanvasRenderingContext2D, text: string, font:
   ctx.textBaseline = "alphabetic";
   let m = ctx.measureText(text);
   const inkW = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
-  if (isJamo(text)) {
+  if (fillsSquare(text)) {
     const inkH = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
     const k = (h * GUIDE_SIZE) / Math.max(inkW, inkH, 1);
     size *= k;
@@ -201,7 +203,7 @@ export function drawGuideText(ctx: CanvasRenderingContext2D, text: string, font:
   m = ctx.measureText(text);
   const left = w / 2 - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2;
   let baseline: number;
-  if (isJamo(text)) {
+  if (fillsSquare(text)) {
     baseline = h / 2 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
   } else {
     const ref = ctx.measureText(/[\uac00-\ud7a3]/.test(text) ? "한" : "Н");

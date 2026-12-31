@@ -1,6 +1,6 @@
 # Lingo
 
-A small web app for practising **speaking, listening and comprehension** in Korean, Russian and Turkish at A1 level. It runs entirely in the browser using the Web Speech API: no server, no accounts, progress saved in `localStorage`.
+A small web app for practising **speaking, listening and comprehension** at A1 level in Arabic, Bengali, French, German, Greek, Hindi, Hungarian, Korean, Russian, Spanish, Tagalog, Thai, Tibetan and Turkish, plus a short course on Latin word roots. It runs entirely in the browser using the Web Speech API: no server, no accounts, progress saved in `localStorage`.
 
 ## What's in it
 
@@ -10,9 +10,9 @@ A small web app for practising **speaking, listening and comprehension** in Kore
 | **Speak** | See a phrase set in manuscript-paper cells, hear it (normal or slow), then say it. The recogniser scores you 0–100 and marks which characters it heard. Your own recording plays back next to the model. |
 | **Listen** | Hear a phrase without reading it, then pick its meaning or pick which written phrase you heard. |
 | **Understand** | Short conversations (café, meeting someone, directions) played with two voices. Listen first, reveal the transcript or English only if needed, then answer questions. |
-| **Hangul / Cyrillic** | Letter chart you can tap to hear, plus a sound quiz. |
+| **Hangul / Cyrillic / …** | Letter chart you can tap to hear, plus a sound quiz. Named after the course's script. In Latin it is **Roots**: word roots, the English words built on them, and a meaning quiz. |
 | **Write** | Only on touch screens (phones, tablets, the Android app, touch or pen PCs). Draw letters and short words with a finger or stylus, tracing a grey guide or from memory, one square per character. Each square is scored on how much of the letter you covered and how much ink stayed on it, with missed parts shown in red. Stroke order is not checked yet. |
-| **Test** | Topic checks (a quick quiz per topic) and timed practice tests: Russian follows TORFL A1, Korean follows the paper TOPIK I, and Turkish covers the four TYS skills at A1. Each part can be retaken on its own, and "Study next" lists what you missed. Writing and speaking are marked by you against a sample. The questions are original, not past papers. |
+| **Test** | Topic checks (a quick quiz per topic) and timed practice tests: Russian follows TORFL A1, Korean follows the paper TOPIK I, and Turkish covers the four TYS skills at A1. The other languages have topic checks only. Each part can be retaken on its own, and "Study next" lists what you missed. Writing and speaking are marked by you against a sample. The questions are original, not past papers. |
 | **Progress** | Phrases said clearly, listening accuracy, conversations understood, practice streak. |
 
 ## Offline use
@@ -24,7 +24,9 @@ Fonts come from the `@fontsource` packages listed in `src/fonts.ts`, not from Go
 ## Browser notes
 
 - **Speech scoring** needs Chrome or Edge (desktop or Android). Other browsers still let you record yourself and compare with the model.
-- **Audio** uses the voices installed on your device. If there's no Korean, Russian or Turkish voice, the app tells you how to add one (Windows: Settings › Time & language › Language & region › add the language with speech).
+- **Audio** uses the voices installed on your device. If there's no voice for the course you open, the app tells you how to add one (Windows: Settings › Time & language › Language & region › add the language with speech).
+- **Tibetan has no audio.** Phones and browsers can't speak or recognise it, so that course is reading, pronunciation guides, your own recordings and marking yourself.
+- **Latin** uses a Latin voice, or an Italian one if there is none. Browsers may not be able to score it.
 - The microphone needs HTTPS or `localhost`.
 
 ## Run locally
@@ -106,6 +108,6 @@ The first release-signed APK can't install over the older debug-signed builds (`
 
 ## Adding content
 
-Practice tests live in `src/data/tests/`, one file per language. In each question the correct answer comes first; options are shuffled when a test starts.
+Practice tests live in `src/data/tests/`, one file per language. In each question the correct answer comes first; options are shuffled when a test starts. A language can do without one; its Test tab then has topic checks only.
 
-All lessons live in `src/data/korean.ts`, `src/data/russian.ts` and `src/data/turkish.ts`: phrases, letters and dialogues with questions. To add a language, copy one of those files, fill it in, add its code to `LangCode` in `src/data/types.ts`, register it in `src/data/index.ts`, add an empty entry for it in `src/lib/progress.ts`, and add a practice test in `src/data/tests/`.
+Each language is one file in `src/data/`: phrases, letters and dialogues with questions. To add a language, copy one of those files, fill it in, add its code to `LangCode` in `src/data/types.ts` and register it in `src/data/index.ts`. If its script needs another font, add the font in `src/fonts.ts`, `vite.config.ts` (licence), `src/styles.css` and `guideFont` in `src/components/Write.tsx`. `npm test` checks every course for missing or repeated entries.

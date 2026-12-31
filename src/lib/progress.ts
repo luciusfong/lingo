@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import type { LangCode } from "../data/types";
+import { languageList, type LangCode } from "../data";
 import type { ReviewState } from "./review";
 import type { CheckResult, SectionResult } from "./tests";
 
@@ -38,17 +38,19 @@ const empty = (): LangProgress => ({
   checks: {},
 });
 
+/** An entry for every language, keeping what was saved; courses and fields added since start empty. */
+function complete(saved: Partial<Record<LangCode, Partial<LangProgress>>>): Progress {
+  return Object.fromEntries(languageList.map(({ code }) => [code, { ...empty(), ...saved[code] }])) as Progress;
+}
+
 function load(): Progress {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) {
-      const p = JSON.parse(raw);
-      return { ko: { ...empty(), ...p.ko }, ru: { ...empty(), ...p.ru }, tr: { ...empty(), ...p.tr } };
-    }
+    if (raw) return complete(JSON.parse(raw));
   } catch {
     /* storage unavailable */
   }
-  return { ko: empty(), ru: empty(), tr: empty() };
+  return complete({});
 }
 
 function today(): string {

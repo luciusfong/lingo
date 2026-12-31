@@ -16,6 +16,7 @@ export function ProgressView({ lang, progress, onReset }: { lang: Language; prog
   const scheduled = Object.keys(progress.review).length;
 
   const themes = themesOf(lang);
+  const test = levelTests[lang.code];
 
   const rows: [string, string, string][] = [
     [
@@ -28,12 +29,12 @@ export function ProgressView({ lang, progress, onReset }: { lang: Language; prog
     ["Speaking", `${clear} of ${lang.phrases.length}`, `phrases said clearly (85% or more); ${tried} tried`],
     ["Listening", pct(progress.listen.correct, progress.listen.total), `of ${progress.listen.total} phrases understood`],
     ["Comprehension", `${dialoguesDone} of ${lang.dialogues.length}`, "conversations fully understood"],
-    [lang.script, pct(progress.letters.correct, progress.letters.total), `of ${progress.letters.total} sounds recognised`],
-    ["Writing", pct(progress.writing.correct, progress.writing.total), `of ${progress.writing.total} letters and words written well`],
+    [lang.script, pct(progress.letters.correct, progress.letters.total), `of ${progress.letters.total} ${lang.roots ? "roots" : "sounds"} recognised`],
+    ...(lang.roots ? [] : [["Writing", pct(progress.writing.correct, progress.writing.total), `of ${progress.writing.total} letters and words written well`] as [string, string, string]]),
     [
       "Tests",
       `${themes.filter((t) => (progress.checks[t]?.best ?? 0) >= CHECK_PASS).length} of ${themes.length}`,
-      `topic checks passed. ${levelTests[lang.code].title}: ${overall(levelTests[lang.code], progress.tests).text}`,
+      `topic checks passed.${test ? ` ${test.title}: ${overall(test, progress.tests).text}` : ""}`,
     ],
     ["Streak", `${streak(progress.days)} ${streak(progress.days) === 1 ? "day" : "days"}`, `${progress.days.length} days practised in total`],
   ];

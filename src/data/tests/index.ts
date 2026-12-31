@@ -4,5 +4,6 @@ import { koreanTest } from "./korean";
 import { russianTest } from "./russian";
 import { turkishTest } from "./turkish";
 
-export const levelTests: Record<LangCode, LevelTest> = { ko: koreanTest, ru: russianTest, tr: turkishTest };
+/** Practice tests for the languages that have one; the others offer topic checks only. */
+export const levelTests: Record<"ko" | "ru" | "tr", LevelTest> & Partial<Record<LangCode, LevelTest>> = { ko: koreanTest, ru: russianTest, tr: turkishTest };
 export * from "./types";

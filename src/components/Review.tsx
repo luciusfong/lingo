@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { CharGrid, MicIcon, ModuleProps, SpeakerIcon, say } from "./common";
 import { bestMatch, markTarget, verdict } from "../lib/score";
+import { cells } from "../lib/text";
 import { listenOnce, recognitionSupported, stopSpeaking, type Listening } from "../lib/speech";
 import {
   FAIL,
@@ -35,6 +36,8 @@ export function Review({ lang, voice, progress, update }: ModuleProps) {
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [tally, setTally] = useState({ passed: 0, total: 0 });
+  // Without a recogniser for this language, learners mark themselves.
+  const [canScore, setCanScore] = useState(recognitionSupported && !lang.noSpeech);
   const retried = useRef(new Set<string>());
   const listening = useRef<Listening | null>(null);
 
@@ -81,12 +84,16 @@ export function Review({ lang, voice, progress, update }: ModuleProps) {
     } catch (e) {
       listening.current = null;
       const msg = (e as Error).message;
+      const noLanguage = msg.includes("language");
+      if (noLanguage) setCanScore(false);
       setError(
         msg === "not-allowed"
           ? "Microphone access is blocked. Allow it in the browser's site settings and try again."
           : msg === "network"
             ? "Speech recognition needs an internet connection in this browser."
-            : `Speech recognition stopped: ${msg}.`,
+            : noLanguage
+              ? `Speech scoring doesn't work for ${lang.name} here, so mark yourself instead.`
+              : `Speech recognition stopped: ${msg}.`,
       );
       setStep(peeked ? "revealed" : "ask");
     }
@@ -154,7 +161,7 @@ export function Review({ lang, voice, progress, update }: ModuleProps) {
 
   const { phrase } = item;
   const showText = step === "revealed" || step === "done";
-  const marks = outcome?.heard != null ? markTarget(phrase.text, outcome.heard) : undefined;
+  const marks = outcome?.heard != null ? markTarget(cells(phrase.text, lang.code), outcome.heard) : undefined;
 
   return (
     <div className="module module-narrow">
@@ -179,7 +186,7 @@ export function Review({ lang, voice, progress, update }: ModuleProps) {
 
         {step !== "done" && (
           <div className="controls">
-            {recognitionSupported ? (
+            {canScore ? (
               step === "recording" ? (
                 <button className="btn btn-seal recording" onClick={() => listening.current?.stop()}>
                   <span className="pulse" aria-hidden="true" /> Stop
@@ -195,7 +202,7 @@ export function Review({ lang, voice, progress, update }: ModuleProps) {
                 Show me
               </button>
             )}
-            {step === "revealed" && (
+            {step === "revealed" && !lang.noSpeech && (
               <button className="btn" onClick={() => say(lang, voice, phrase.text)}>
                 <SpeakerIcon /> Play
               </button>
@@ -203,7 +210,7 @@ export function Review({ lang, voice, progress, update }: ModuleProps) {
           </div>
         )}
 
-        {step === "revealed" && !recognitionSupported && (
+        {step === "revealed" && !canScore && (
           <div className="controls">
             <button className="btn" onClick={() => record(100, null, false)}>
               I had it
@@ -213,7 +220,7 @@ export function Review({ lang, voice, progress, update }: ModuleProps) {
             </button>
           </div>
         )}
-        {step === "revealed" && recognitionSupported && (
+        {step === "revealed" && canScore && (
           <p className="note">Now say it. Having seen it, this can't count as a full pass.</p>
         )}
 
@@ -235,9 +242,11 @@ export function Review({ lang, voice, progress, update }: ModuleProps) {
               {outcome.next.due === today ? "This one comes back again today." : `Back for review ${describeDay(outcome.next.due, today)}.`}
             </p>
             <div className="controls">
-              <button className="btn" onClick={() => say(lang, voice, phrase.text)}>
-                <SpeakerIcon /> Play
-              </button>
+              {!lang.noSpeech && (
+                <button className="btn" onClick={() => say(lang, voice, phrase.text)}>
+                  <SpeakerIcon /> Play
+                </button>
+              )}
               <button className="btn btn-seal" onClick={next}>
                 {pos + 1 < queue.length ? "Next" : "Finish"}
               </button>

@@ -1,6 +1,7 @@
 import type { Language } from "../data/types";
 import type { LangProgress } from "../lib/progress";
 import { speak } from "../lib/speech";
+import { cells } from "../lib/text";
 
 export interface VoiceSettings {
   rate: number;
@@ -14,9 +15,12 @@ export interface ModuleProps {
   update: (fn: (p: LangProgress) => LangProgress) => void;
 }
 
-export function say(lang: Language, voice: VoiceSettings, text: string, opts: { slow?: boolean; pitch?: number } = {}) {
+export function say(lang: Language, voice: VoiceSettings, text: string, opts: { slow?: boolean; pitch?: number } = {}): Promise<void> {
+  // A voice for another language would only read it wrongly.
+  if (lang.noSpeech) return Promise.resolve();
   return speak(text, {
     lang: lang.bcp47,
+    fallback: lang.fallbackVoice,
     rate: voice.rate * (opts.slow ? 0.6 : 1),
     pitch: opts.pitch,
     voiceURI: voice.voiceURI,
@@ -37,7 +41,7 @@ export function pickDistractors<T>(pool: T[], correct: T, n: number, exclude: (x
 }
 
 /**
- * The target text set into manuscript-paper cells, one character per square.
+ * The target text set into manuscript-paper cells, one character per square (see `cells`).
  * Optional marks colour each character as heard or missed.
  */
 export function CharGrid({
@@ -51,13 +55,13 @@ export function CharGrid({
   size?: "lg" | "md" | "sm";
   lang: Language;
 }) {
-  const chars = marks ?? Array.from(text).map((ch) => ({ ch, ok: true }));
+  const chars = marks ?? cells(text, lang.code).map((ch) => ({ ch, ok: true }));
   const len = chars.length;
   const s = size ?? (len <= 8 ? "lg" : len <= 16 ? "md" : "sm");
   return (
     <div className={`grid grid-${s}`} lang={lang.bcp47} aria-label={text} role="img">
       {chars.map((c, i) => {
-        const punct = /[.,!?;:«»]/.test(c.ch);
+        const punct = /^[.,!?;:«»¿¡؟،؛।'’]$/.test(c.ch);
         return (
           <span
             key={i}

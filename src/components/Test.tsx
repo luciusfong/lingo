@@ -48,7 +48,7 @@ function loadAttempt(code: string): Attempt | null {
     const a = JSON.parse(localStorage.getItem(storeKey(code)) ?? "null") as Attempt | null;
     if (!a) return null;
     // The section may have changed or gone in an app update.
-    if (a.kind === "section" && !levelTests[code as keyof typeof levelTests].sections.some((s) => s.id === a.id)) return null;
+    if (a.kind === "section" && !levelTests[code as keyof typeof levelTests]?.sections.some((s) => s.id === a.id)) return null;
     return a;
   } catch {
     return null;
@@ -59,7 +59,7 @@ export function Test({ lang, voice, progress, update }: ModuleProps) {
   const test = levelTests[lang.code];
   const [attempt, setAttempt] = useState<Attempt | null>(() => loadAttempt(lang.code));
   const top = useRef<HTMLDivElement>(null);
-  const section = attempt?.kind === "section" ? test.sections.find((s) => s.id === attempt.id) : undefined;
+  const section = attempt?.kind === "section" ? test?.sections.find((s) => s.id === attempt.id) : undefined;
 
   useEffect(() => {
     try {
@@ -134,7 +134,7 @@ export function Test({ lang, voice, progress, update }: ModuleProps) {
         {mark && (
           <Result
             mark={mark}
-            pass={attempt.kind === "check" ? CHECK_PASS : test.scoring.kind === "each" ? test.scoring.pass : null}
+            pass={attempt.kind === "check" ? CHECK_PASS : test?.scoring.kind === "each" ? test.scoring.pass : null}
             selfMarked={!!items}
             onBack={() => setAttempt(null)}
           />
@@ -163,47 +163,49 @@ export function Test({ lang, voice, progress, update }: ModuleProps) {
 
 function Menu({ lang, progress, onPart, onCheck }: ModuleProps & { onPart: (s: TestSection) => void; onCheck: (theme: string) => void }) {
   const test = levelTests[lang.code];
-  const next = studyNext(test, progress.tests);
-  const pass = test.scoring.kind === "each" ? test.scoring.pass : null;
+  const next = test ? studyNext(test, progress.tests) : [];
+  const pass = test?.scoring.kind === "each" ? test.scoring.pass : null;
   return (
     <div className="module module-narrow">
-      <section className="stage stage-left test-stage">
-        <h2>{test.title}</h2>
-        <p className="test-verdict">{overall(test, progress.tests).text}</p>
-        <ul className="test-list">
-          {test.sections.map((s) => {
-            const r = progress.tests[s.id];
-            return (
-              <li key={s.id}>
-                <div>
-                  <strong>{s.title}</strong>
-                  <span>{sectionSummary(s)}</span>
-                  {r && (
-                    <span className={pass === null ? "" : r.best >= pass ? "test-good" : "test-try"}>
-                      Best {r.best}
-                      {pass === null ? " points" : "%"}, last {r.last}
-                      {pass === null ? "" : "%"}
-                    </span>
-                  )}
-                </div>
-                <button className="btn btn-seal" aria-label={`${r ? "Retake" : "Start"} ${s.title}`} onClick={() => onPart(s)}>
-                  {r ? "Retake" : "Start"}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-        <details className="test-compare">
-          <summary>How this compares with the official exam</summary>
-          <ul>
-            {test.compare.map((c) => (
-              <li key={c}>{c}</li>
-            ))}
+      {test && (
+        <section className="stage stage-left test-stage">
+          <h2>{test.title}</h2>
+          <p className="test-verdict">{overall(test, progress.tests).text}</p>
+          <ul className="test-list">
+            {test.sections.map((s) => {
+              const r = progress.tests[s.id];
+              return (
+                <li key={s.id}>
+                  <div>
+                    <strong>{s.title}</strong>
+                    <span>{sectionSummary(s)}</span>
+                    {r && (
+                      <span className={pass === null ? "" : r.best >= pass ? "test-good" : "test-try"}>
+                        Best {r.best}
+                        {pass === null ? " points" : "%"}, last {r.last}
+                        {pass === null ? "" : "%"}
+                      </span>
+                    )}
+                  </div>
+                  <button className="btn btn-seal" aria-label={`${r ? "Retake" : "Start"} ${s.title}`} onClick={() => onPart(s)}>
+                    {r ? "Retake" : "Start"}
+                  </button>
+                </li>
+              );
+            })}
           </ul>
-        </details>
-      </section>
+          <details className="test-compare">
+            <summary>How this compares with the official exam</summary>
+            <ul>
+              {test.compare.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+          </details>
+        </section>
+      )}
 
-      {next.length > 0 && (
+      {test && next.length > 0 && (
         <section className="stage stage-left test-stage">
           <h2>Study next</h2>
           <p className="test-verdict">What you missed most in your latest attempts.</p>

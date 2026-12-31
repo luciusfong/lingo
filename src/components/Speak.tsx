@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { CharGrid, MicIcon, ModuleProps, SpeakerIcon, say } from "./common";
 import { bestMatch, markTarget, verdict } from "../lib/score";
 import { noteOutside, withReview } from "../lib/review";
-import { listenOnce, recognitionSupported, startRecording, stopSpeaking, type Listening, type Recording } from "../lib/speech";
+import { cells } from "../lib/text";
+import { listenOnce, recognitionSupported, selfRecordingSupported, startRecording, stopSpeaking, type Listening, type Recording } from "../lib/speech";
 
 type Result = { heard: string; score: number; audio: string | null } | null;
 
@@ -16,6 +17,7 @@ export function Speak({ lang, voice, progress, update }: ModuleProps) {
   const [state, setState] = useState<"idle" | "recording" | "checking">("idle");
   const [result, setResult] = useState<Result>(null);
   const [error, setError] = useState<string | null>(null);
+  const canScore = recognitionSupported && !lang.noSpeech;
   const listening = useRef<Listening | null>(null);
   const recording = useRef<Recording | null>(null);
 
@@ -33,7 +35,7 @@ export function Speak({ lang, voice, progress, update }: ModuleProps) {
     setResult(null);
     setState("recording");
     recording.current = await startRecording();
-    if (recognitionSupported) {
+    if (canScore) {
       try {
         listening.current = listenOnce(lang.bcp47);
         const alts = await listening.current.result;
@@ -47,6 +49,8 @@ export function Speak({ lang, voice, progress, update }: ModuleProps) {
               ? "No speech recogniser found on this device. On Android, install or update the Google app and Speech Services by Google."
               : msg === "network"
               ? "Speech recognition needs an internet connection in this browser."
+              : msg.includes("language")
+              ? `Speech scoring doesn't work for ${lang.name} here. You can still play the phrase and repeat it.`
               : `Speech recognition stopped: ${msg}.`,
         );
         await recording.current?.stop();
@@ -62,7 +66,7 @@ export function Speak({ lang, voice, progress, update }: ModuleProps) {
     setState("checking");
     const audio = (await recording.current?.stop()) ?? null;
     recording.current = null;
-    if (!recognitionSupported) {
+    if (!canScore) {
       setResult({ heard: "", score: -1, audio });
     } else {
       const best = bestMatch(phrase.text, alts);
@@ -80,12 +84,20 @@ export function Speak({ lang, voice, progress, update }: ModuleProps) {
     setState("idle");
   }
 
+  /** For languages no recogniser knows: the learner decides. */
+  function markSaid() {
+    update((p) =>
+      withReview({ ...p, speak: { ...p.speak, [phrase.id]: 100 } }, phrase.id, noteOutside(p.review[phrase.id], 100)),
+    );
+    if (idx < list.length - 1) setIdx(idx + 1);
+  }
+
   function stop() {
     if (listening.current) listening.current.stop();
     else finish([]);
   }
 
-  const marks = result && result.score >= 0 ? markTarget(phrase.text, result.heard) : undefined;
+  const marks = result && result.score >= 0 ? markTarget(cells(phrase.text, lang.code), result.heard) : undefined;
   const best = progress.speak[phrase.id];
 
   return (
@@ -111,19 +123,28 @@ export function Speak({ lang, voice, progress, update }: ModuleProps) {
         {phrase.note && <p className="note">{phrase.note}</p>}
 
         <div className="controls">
-          <button className="btn" onClick={() => say(lang, voice, phrase.text)}>
-            <SpeakerIcon /> Play
-          </button>
-          <button className="btn" onClick={() => say(lang, voice, phrase.text, { slow: true })}>
-            <SpeakerIcon /> Slowly
-          </button>
+          {!lang.noSpeech && (
+            <>
+              <button className="btn" onClick={() => say(lang, voice, phrase.text)}>
+                <SpeakerIcon /> Play
+              </button>
+              <button className="btn" onClick={() => say(lang, voice, phrase.text, { slow: true })}>
+                <SpeakerIcon /> Slowly
+              </button>
+            </>
+          )}
           {state === "recording" ? (
             <button className="btn btn-seal recording" onClick={stop}>
               <span className="pulse" aria-hidden="true" /> Stop
             </button>
-          ) : (
+          ) : lang.noSpeech && !selfRecordingSupported ? null : (
             <button className="btn btn-seal" onClick={start} disabled={state === "checking"}>
-              <MicIcon /> {state === "checking" ? "Checking…" : "Say it"}
+              <MicIcon /> {state === "checking" ? "Checking…" : lang.noSpeech ? "Record myself" : "Say it"}
+            </button>
+          )}
+          {lang.noSpeech && state === "idle" && (
+            <button className="btn" onClick={markSaid}>
+              I can say this
             </button>
           )}
         </div>
@@ -142,16 +163,22 @@ export function Speak({ lang, voice, progress, update }: ModuleProps) {
                 </p>
               </>
             ) : (
-              <p className="heard">This browser can't score speech, but you can compare your recording with the model.</p>
+              <p className="heard">
+                {lang.noSpeech
+                  ? "Play your recording back and check it against the pronunciation guide."
+                  : "This browser can't score speech, but you can compare your recording with the model."}
+              </p>
             )}
             {result.audio && (
               <div className="compare">
                 <button className="btn btn-quiet" onClick={() => new Audio(result.audio!).play()}>
                   Play my recording
                 </button>
-                <button className="btn btn-quiet" onClick={() => say(lang, voice, phrase.text)}>
-                  Play the model
-                </button>
+                {!lang.noSpeech && (
+                  <button className="btn btn-quiet" onClick={() => say(lang, voice, phrase.text)}>
+                    Play the model
+                  </button>
+                )}
               </div>
             )}
           </div>

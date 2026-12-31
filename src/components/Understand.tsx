@@ -6,7 +6,7 @@ export function Understand({ lang, voice, progress, update }: ModuleProps) {
   const [id, setId] = useState(lang.dialogues[0].id);
   const dialogue = lang.dialogues.find((d) => d.id === id) ?? lang.dialogues[0];
   const [playing, setPlaying] = useState<number | null>(null);
-  const [showText, setShowText] = useState(false);
+  const [showText, setShowText] = useState(!!lang.noSpeech);
   const [showMeaning, setShowMeaning] = useState(false);
   const [answers, setAnswers] = useState<(number | null)[]>([]);
   const [checked, setChecked] = useState(false);
@@ -20,7 +20,7 @@ export function Understand({ lang, voice, progress, update }: ModuleProps) {
     stopSpeaking();
     cancel.current = true;
     setPlaying(null);
-    setShowText(false);
+    setShowText(!!lang.noSpeech);
     setShowMeaning(false);
     setAnswers(dialogue.questions.map(() => null));
     setChecked(false);
@@ -72,12 +72,16 @@ export function Understand({ lang, voice, progress, update }: ModuleProps) {
       <section className="stage stage-left">
         <p className="setting">{dialogue.setting}</p>
         <div className="controls controls-left">
-          <button className="btn btn-seal" onClick={playAll}>
-            <SpeakerIcon /> {playing !== null ? "Stop" : "Play the conversation"}
-          </button>
-          <label className="toggle">
-            <input type="checkbox" checked={showText} onChange={(e) => setShowText(e.target.checked)} /> Show transcript
-          </label>
+          {!lang.noSpeech && (
+            <>
+              <button className="btn btn-seal" onClick={playAll}>
+                <SpeakerIcon /> {playing !== null ? "Stop" : "Play the conversation"}
+              </button>
+              <label className="toggle">
+                <input type="checkbox" checked={showText} onChange={(e) => setShowText(e.target.checked)} /> Show transcript
+              </label>
+            </>
+          )}
           <label className="toggle">
             <input type="checkbox" checked={showMeaning} onChange={(e) => setShowMeaning(e.target.checked)} /> Show English
           </label>
@@ -131,7 +135,7 @@ export function Understand({ lang, voice, progress, update }: ModuleProps) {
               <strong>
                 {correctCount}/{dialogue.questions.length}
               </strong>{" "}
-              <span>{correctCount === dialogue.questions.length ? "All correct." : "Replay the conversation and look for what you missed."}</span>
+              <span>{correctCount === dialogue.questions.length ? "All correct." : `${lang.noSpeech ? "Read" : "Replay"} the conversation again and look for what you missed.`}</span>
             </p>
             <button
               className="btn btn-quiet"
