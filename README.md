@@ -14,6 +14,12 @@ A small web app for practising **speaking, listening and comprehension** in Kore
 | **Write** | Only on touch screens (phones, tablets, the Android app, touch or pen PCs). Draw letters and short words with a finger or stylus, tracing a grey guide or from memory, one square per character. Each square is scored on how much of the letter you covered and how much ink stayed on it, with missed parts shown in red. Stroke order is not checked yet. |
 | **Progress** | Phrases said clearly, listening accuracy, conversations understood, practice streak. |
 
+## Offline use
+
+The website opens without a connection after one visit: a service worker saves the app and the fonts its lessons use (about 6 MB) in the background. After an update, the new version is downloaded on the next visit and shows on the one after. The Android app has everything inside it from the start.
+
+Fonts come from the `@fontsource` packages listed in `src/fonts.ts`, not from Google Fonts. Playing phrases and scoring speech depend on the device: they work offline only with voices and speech recognition that run on it, such as Android's downloaded language packs. Many browsers send speech to an online service.
+
 ## Browser notes
 
 - **Speech scoring** needs Chrome or Edge (desktop or Android). Other browsers still let you record yourself and compare with the model.
