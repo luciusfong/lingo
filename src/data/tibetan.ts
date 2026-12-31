@@ -19,8 +19,8 @@ export const tibetan: Language = {
     { id: "bo-yes", theme: "Greetings", text: "ལགས་རེད།", roman: "la re", meaning: "Yes", note: "There's no single word for yes: you repeat the verb of the question." },
     { id: "bo-no", theme: "Greetings", text: "ལགས་མ་རེད།", roman: "la ma-re", meaning: "No" },
     { id: "bo-excuse", theme: "Greetings", text: "དགོངས་དག", roman: "gong-da", meaning: "Excuse me / Sorry" },
-    { id: "bo-bye", theme: "Greetings", text: "ག་ལེར་ཕེབས།", roman: "ka-le phe", meaning: "Goodbye", note: "Said to the person leaving." },
-    { id: "bo-staybye", theme: "Greetings", text: "ག་ལེར་བཞུགས།", roman: "ka-le shu", meaning: "Goodbye", note: "Said to the person staying." },
+    { id: "bo-bye", theme: "Greetings", text: "ག་ལེར་ཕེབས།", roman: "ka-le phe", meaning: "Goodbye (to someone leaving)" },
+    { id: "bo-staybye", theme: "Greetings", text: "ག་ལེར་བཞུགས།", roman: "ka-le shu", meaning: "Goodbye (to someone staying)" },
     { id: "bo-howareyou", theme: "Greetings", text: "སྐུ་གཟུགས་བདེ་པོ་ཡིན་པས།", roman: "ku-zu de-po yin-pe?", meaning: "How are you?" },
     { id: "bo-fine", theme: "Greetings", text: "བདེ་པོ་ཡིན། ཐུགས་རྗེ་ཆེ།", roman: "de-po yin, thu-je-che", meaning: "I'm fine, thanks" },
     { id: "bo-morning", theme: "Greetings", text: "སྔ་དྲོ་བདེ་ལེགས།", roman: "nga-dro de-lek", meaning: "Good morning" },
@@ -64,6 +64,7 @@ export const tibetan: Language = {
 
     { id: "bo-price", theme: "Shopping", text: "འདི་གོང་ག་ཚོད་རེད།", roman: "di gong ka-tsö re?", meaning: "How much is this?" },
     { id: "bo-expensive", theme: "Shopping", text: "གོང་ཆེན་པོ་འདུག", roman: "gong chen-po du", meaning: "It's expensive" },
+    { id: "bo-cheaper", theme: "Shopping", text: "གོང་བཅག་རོགས་གནང་།", roman: "gong chak rok-nang", meaning: "Please lower the price" },
 
     { id: "bo-cold", theme: "Feelings and weather", text: "གྲང་མོ་འདུག", roman: "trang-mo du", meaning: "It's cold" },
     { id: "bo-hot", theme: "Feelings and weather", text: "ཚ་པོ་འདུག", roman: "tsa-po du", meaning: "It's hot" },

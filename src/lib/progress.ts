@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { languageList, type LangCode } from "../data";
 import type { ReviewState } from "./review";
+import type { CheckResult, SectionResult } from "./tests";
 
 export interface LangProgress {
   /** Best speaking score per phrase id. */
@@ -15,6 +16,10 @@ export interface LangProgress {
   days: string[];
   /** Spaced repetition schedule per phrase id. */
   review: Record<string, ReviewState>;
+  /** Level test results per section id. */
+  tests: Record<string, SectionResult>;
+  /** Topic check results per theme. */
+  checks: Record<string, CheckResult>;
 }
 
 export type Progress = Record<LangCode, LangProgress>;
@@ -29,6 +34,8 @@ const empty = (): LangProgress => ({
   writing: { correct: 0, total: 0 },
   days: [],
   review: {},
+  tests: {},
+  checks: {},
 });
 
 /** An entry for every language, keeping what was saved; courses and fields added since start empty. */
