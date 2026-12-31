@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { languageList, languages, type LangCode } from "./data";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { LEVELS, atLevel, languageList, languages, levelsOf, type LangCode, type Level } from "./data";
 import { useProgress } from "./lib/progress";
 import { canSpeak, isNative, loadVoices, openVoiceInstall, recognitionSupported, ttsSupported, voicesFor, type Voice } from "./lib/speech";
 import type { VoiceSettings } from "./components/common";
@@ -27,6 +27,9 @@ const tabLabels: Record<Tab, string> = {
   test: "Test",
   progress: "Progress",
 };
+
+/** Tabs that practise one level at a time. Review and Progress cover the whole course. */
+const levelTabs: Tab[] = ["speak", "listen", "understand", "write", "test"];
 
 /** A course is one of the languages, or guitar ("gt"). */
 type Course = LangCode | "gt";
@@ -68,6 +71,14 @@ function loadVoiceSettings(): Record<LangCode, VoiceSettings> {
   return defaults;
 }
 
+function loadLevels(): Partial<Record<LangCode, Level>> {
+  try {
+    return JSON.parse(localStorage.getItem("lingo.level") ?? "{}") ?? {};
+  } catch {
+    return {};
+  }
+}
+
 export default function App() {
   const [route, setRoute] = useState(readHash);
   const { course, lang: code, guitarTab } = route;
@@ -83,6 +94,10 @@ export default function App() {
   const touch = useTouchCapable();
   const lang = languages[code];
   const voice = voiceSettings[code];
+  const [chosenLevels, setChosenLevels] = useState(loadLevels);
+  const levels = levelsOf(lang);
+  const level = levels.find((l) => l === chosenLevels[code]) ?? LEVELS[0];
+  const levelLang = useMemo(() => atLevel(lang, level), [lang, level]);
 
   useEffect(() => {
     const onHash = () => setRoute(readHash());
@@ -111,6 +126,10 @@ export default function App() {
     localStorage.setItem("lingo.voice", JSON.stringify(voiceSettings));
   }, [voiceSettings]);
 
+  useEffect(() => {
+    localStorage.setItem("lingo.level", JSON.stringify(chosenLevels));
+  }, [chosenLevels]);
+
   // The tab row scrolls sideways on phones; keep the current tab in view.
   useEffect(() => {
     const row = tabsRef.current;
@@ -129,6 +148,9 @@ export default function App() {
   const setVoice = (v: Partial<VoiceSettings>) => setVoiceSettings((s) => ({ ...s, [code]: { ...s[code], ...v } }));
 
   const moduleProps = { lang, voice, progress: progress[code], update: (fn: Parameters<typeof update>[1]) => update(code, fn) };
+
+  const levelProps = { ...moduleProps, lang: levelLang };
+  const levelKey = `${code}-${level}`;
 
   const due = dueCount(lang, progress[code]);
 
@@ -244,13 +266,28 @@ export default function App() {
                 {w}
               </p>
             ))}
+            {levels.length > 1 && levelTabs.includes(tab) && (
+              <div className="chips" role="tablist" aria-label="Level">
+                {levels.map((l) => (
+                  <button
+                    key={l}
+                    role="tab"
+                    className="chip"
+                    aria-selected={l === level}
+                    onClick={() => setChosenLevels((c) => ({ ...c, [code]: l }))}
+                  >
+                    Level {l}
+                  </button>
+                ))}
+              </div>
+            )}
             {tab === "review" && <Review key={code} {...moduleProps} />}
-            {tab === "speak" && <Speak key={code} {...moduleProps} />}
-            {tab === "listen" && <Listen key={code} {...moduleProps} />}
-            {tab === "understand" && <Understand key={code} {...moduleProps} />}
+            {tab === "speak" && <Speak key={levelKey} {...levelProps} />}
+            {tab === "listen" && <Listen key={levelKey} {...levelProps} />}
+            {tab === "understand" && <Understand key={levelKey} {...levelProps} />}
             {tab === "letters" && <Letters key={code} {...moduleProps} />}
-            {tab === "write" && <Write key={code} {...moduleProps} />}
-            {tab === "test" && <Test key={code} {...moduleProps} />}
+            {tab === "write" && <Write key={levelKey} {...levelProps} />}
+            {tab === "test" && <Test key={levelKey} {...levelProps} level={level} />}
             {tab === "progress" && <ProgressView lang={lang} progress={progress[code]} onReset={() => reset(code)} />}
           </main>
         </>

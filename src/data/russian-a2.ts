@@ -1,0 +1,283 @@
+import type { Dialogue, Phrase } from "./types";
+
+// Russian at A2. The learner's own lines avoid forms that show gender (я был / я была);
+// notes give both where the past tense needs them.
+
+export const phrasesA2: Phrase[] = [
+  // Making plans
+  { id: "ru-a2-plans-sat", theme: "Making plans", text: "Что вы делаете в субботу?", roman: "chto vy delayete v subbotu?", meaning: "What are you doing on Saturday?", note: "в субботу: days of the week take в plus the accusative." },
+  { id: "ru-a2-plans-six", theme: "Making plans", text: "Давайте встретимся в шесть часов", roman: "davayte vstretimsya v shest' chasov", meaning: "Let's meet at six o'clock", note: "Давайте plus the мы form means 'let's'. With friends, say давай." },
+  { id: "ru-a2-plans-cinema", theme: "Making plans", text: "Давай пойдём в кино", roman: "davay poydyom v kino", meaning: "Let's go to the cinema", note: "Кино never changes its ending." },
+  { id: "ru-a2-plans-home", theme: "Making plans", text: "Вечером я буду дома", roman: "vecherom ya budu doma", meaning: "I'll be at home in the evening", note: "Буду is the future of 'to be': я буду, ты будешь, мы будем." },
+  { id: "ru-a2-plans-cant", theme: "Making plans", text: "К сожалению, я не могу", roman: "k sozhaleniyu, ya ne mogu", meaning: "Unfortunately, I can't" },
+  { id: "ru-a2-plans-another", theme: "Making plans", text: "Может быть, в другой раз", roman: "mozhet byt', v drugoy raz", meaning: "Maybe another time" },
+  { id: "ru-a2-plans-russia", theme: "Making plans", text: "Летом я поеду в Россию", roman: "letom ya poyedu v Rossiyu", meaning: "I'll go to Russia in the summer", note: "Поеду is one future trip by transport. On foot it is пойду." },
+
+  // Getting around town
+  { id: "ru-a2-town-centre", theme: "Getting around town", text: "Как доехать до центра?", roman: "kak doyekhat' do tsentra?", meaning: "How do I get to the centre?", note: "Доехать is by transport, дойти is on foot. До takes the genitive." },
+  { id: "ru-a2-town-bus", theme: "Getting around town", text: "На каком автобусе мне ехать?", roman: "na kakom avtobuse mne yekhat'?", meaning: "Which bus should I take?" },
+  { id: "ru-a2-town-off", theme: "Getting around town", text: "Где мне надо выходить?", roman: "gde mne nado vykhodit'?", meaning: "Where do I need to get off?" },
+  { id: "ru-a2-town-door", theme: "Getting around town", text: "Вы сейчас выходите?", roman: "vy seychas vykhodite?", meaning: "Are you getting off now?", note: "What people ask when they need to get past you to the doors." },
+  { id: "ru-a2-town-change", theme: "Getting around town", text: "Надо сделать пересадку", roman: "nado sdelat' peresadku", meaning: "You need to change lines", note: "Пересадка is a change of train or metro line." },
+  { id: "ru-a2-town-cross", theme: "Getting around town", text: "Перейдите улицу и поверните налево", roman: "pereydite ulitsu i povernite nalevo", meaning: "Cross the street and turn left" },
+  { id: "ru-a2-town-address", theme: "Getting around town", text: "Я ищу этот адрес", roman: "ya ishchu etot adres", meaning: "I'm looking for this address" },
+
+  // Stations and hotels
+  { id: "ru-a2-trip-ticket", theme: "Stations and hotels", text: "Один билет до Казани, пожалуйста", roman: "odin bilet do Kazani, pozhaluysta", meaning: "One ticket to Kazan, please" },
+  { id: "ru-a2-trip-return", theme: "Stations and hotels", text: "Туда и обратно", roman: "tuda i obratno", meaning: "There and back", note: "Say it when you want a return ticket." },
+  { id: "ru-a2-trip-leaves", theme: "Stations and hotels", text: "Когда отправляется поезд?", roman: "kogda otpravlyayetsya poyezd?", meaning: "When does the train leave?" },
+  { id: "ru-a2-trip-platform", theme: "Stations and hotels", text: "С какой платформы?", roman: "s kakoy platformy?", meaning: "From which platform?" },
+  { id: "ru-a2-trip-booked", theme: "Stations and hotels", text: "У меня забронирован номер", roman: "u menya zabronirovan nomer", meaning: "I have a room booked", note: "Номер is a hotel room. It also means 'number'." },
+  { id: "ru-a2-trip-nights", theme: "Stations and hotels", text: "На три ночи", roman: "na tri nochi", meaning: "For three nights", note: "На plus the accusative says how long you plan to stay." },
+  { id: "ru-a2-trip-breakfast", theme: "Stations and hotels", text: "Во сколько завтрак?", roman: "vo skol'ko zavtrak?", meaning: "What time is breakfast?" },
+  { id: "ru-a2-trip-shower", theme: "Stations and hotels", text: "В номере не работает душ", roman: "v nomere ne rabotayet dush", meaning: "The shower in my room doesn't work" },
+
+  // At the doctor's
+  { id: "ru-a2-doc-unwell", theme: "At the doctor's", text: "Я плохо себя чувствую", roman: "ya plokho sebya chuvstvuyu", meaning: "I don't feel well" },
+  { id: "ru-a2-doc-head", theme: "At the doctor's", text: "У меня болит голова", roman: "u menya bolit golova", meaning: "I have a headache", note: "One thing болит, several things болят: у меня болят зубы." },
+  { id: "ru-a2-doc-fever", theme: "At the doctor's", text: "У меня высокая температура", roman: "u menya vysokaya temperatura", meaning: "I have a high temperature" },
+  { id: "ru-a2-doc-days", theme: "At the doctor's", text: "Уже два дня", roman: "uzhe dva dnya", meaning: "For two days now" },
+  { id: "ru-a2-doc-see", theme: "At the doctor's", text: "Мне нужно к врачу", roman: "mne nuzhno k vrachu", meaning: "I need to see a doctor" },
+  { id: "ru-a2-doc-allergy", theme: "At the doctor's", text: "У вас есть аллергия?", roman: "u vas yest' allergiya?", meaning: "Do you have any allergies?", note: "To answer: у меня аллергия на… plus the accusative, or нет." },
+  { id: "ru-a2-doc-medicine", theme: "At the doctor's", text: "Принимайте лекарство два раза в день", roman: "prinimayte lekarstvo dva raza v den'", meaning: "Take the medicine twice a day" },
+  { id: "ru-a2-doc-pharmacy", theme: "At the doctor's", text: "Где ближайшая аптека?", roman: "gde blizhayshaya apteka?", meaning: "Where is the nearest pharmacy?" },
+
+  // Talking about the past
+  { id: "ru-a2-past-museum", theme: "Talking about the past", text: "Вчера мы ходили в музей", roman: "vchera my khodili v muzey", meaning: "We went to the museum yesterday", note: "There and back again. Alone, a man says я ходил and a woman says я ходила." },
+  { id: "ru-a2-past-arrived", theme: "Talking about the past", text: "Мы приехали на прошлой неделе", roman: "my priyekhali na proshloy nedele", meaning: "We arrived last week" },
+  { id: "ru-a2-past-liked", theme: "Talking about the past", text: "Мне очень понравилось", roman: "mne ochen' ponravilos'", meaning: "I really liked it", note: "The same for everyone: понравилось doesn't depend on who is speaking." },
+  { id: "ru-a2-past-interesting", theme: "Talking about the past", text: "Было очень интересно", roman: "bylo ochen' interesno", meaning: "It was very interesting", note: "Add было to put мне холодно, интересно or скучно in the past." },
+  { id: "ru-a2-past-factory", theme: "Talking about the past", text: "Раньше здесь был завод", roman: "ran'she zdes' byl zavod", meaning: "There used to be a factory here" },
+  { id: "ru-a2-past-long", theme: "Talking about the past", text: "Как долго вы там жили?", roman: "kak dolgo vy tam zhili?", meaning: "How long did you live there?" },
+  { id: "ru-a2-past-been", theme: "Talking about the past", text: "Вы уже были в Петербурге?", roman: "vy uzhe byli v Peterburge?", meaning: "Have you been to St Petersburg yet?", note: "To answer: ещё нет, or a man says был and a woman says была." },
+  { id: "ru-a2-past-lunch", theme: "Talking about the past", text: "Мы уже пообедали", roman: "my uzhe poobedali", meaning: "We've already had lunch", note: "Finished, so perfective: пообедали, not обедали." },
+
+  // Opinions and reasons
+  { id: "ru-a2-opinion-idea", theme: "Opinions and reasons", text: "По-моему, это хорошая идея", roman: "po-moyemu, eto khoroshaya ideya", meaning: "I think it's a good idea", note: "По-моему means 'in my opinion'." },
+  { id: "ru-a2-opinion-right", theme: "Opinions and reasons", text: "Я думаю, что вы правы", roman: "ya dumayu, chto vy pravy", meaning: "I think you're right", note: "Russian always puts a comma before что." },
+  { id: "ru-a2-opinion-no", theme: "Opinions and reasons", text: "Я так не думаю", roman: "ya tak ne dumayu", meaning: "I don't think so" },
+  { id: "ru-a2-opinion-because", theme: "Opinions and reasons", text: "Потому что это удобно", roman: "potomu chto eto udobno", meaning: "Because it's convenient" },
+  { id: "ru-a2-opinion-cheaper", theme: "Opinions and reasons", text: "Здесь дешевле, чем в Москве", roman: "zdes' deshevle, chem v Moskve", meaning: "It's cheaper here than in Moscow", note: "Дешевле, дороже, лучше, хуже and больше never change." },
+  { id: "ru-a2-opinion-prefer", theme: "Opinions and reasons", text: "Мне больше нравится чай", roman: "mne bol'she nravitsya chay", meaning: "I prefer tea" },
+  { id: "ru-a2-opinion-most", theme: "Opinions and reasons", text: "Это самый красивый город", roman: "eto samyy krasivyy gorod", meaning: "This is the most beautiful city", note: "Самый plus an adjective means 'the most'." },
+  { id: "ru-a2-opinion-if", theme: "Opinions and reasons", text: "Если будет время, я приду", roman: "yesli budet vremya, ya pridu", meaning: "If there's time, I'll come", note: "Russian uses the future after если too." },
+
+  // On the phone
+  { id: "ru-a2-phone-this", theme: "On the phone", text: "Алло, это Луциус", roman: "allo, eto Lutsius", meaning: "Hello, this is Lucius" },
+  { id: "ru-a2-phone-anna", theme: "On the phone", text: "Можно Анну?", roman: "mozhno Annu?", meaning: "Can I speak to Anna?", note: "Short for 'can I have Anna', so her name is in the accusative." },
+  { id: "ru-a2-phone-out", theme: "On the phone", text: "Её сейчас нет", roman: "yeyo seychas nyet", meaning: "She isn't here right now", note: "A missing person goes in the genitive: его нет, Анны нет." },
+  { id: "ru-a2-phone-later", theme: "On the phone", text: "Перезвоните позже, пожалуйста", roman: "perezvonite pozzhe, pozhaluysta", meaning: "Please call back later" },
+  { id: "ru-a2-phone-hear", theme: "On the phone", text: "Я вас плохо слышу", roman: "ya vas plokho slyshu", meaning: "I can't hear you well" },
+  { id: "ru-a2-phone-message", theme: "On the phone", text: "Напишите мне сообщение", roman: "napishite mne soobshcheniye", meaning: "Send me a message" },
+  { id: "ru-a2-phone-number", theme: "On the phone", text: "Какой у вас номер телефона?", roman: "kakoy u vas nomer telefona?", meaning: "What's your phone number?" },
+  { id: "ru-a2-phone-tomorrow", theme: "On the phone", text: "Я позвоню вам завтра", roman: "ya pozvonyu vam zavtra", meaning: "I'll call you tomorrow", note: "Звонить and позвонить take the dative: вам, маме, Анне." },
+
+  // Clothes and services
+  { id: "ru-a2-clothes-try", theme: "Clothes and services", text: "Можно примерить?", roman: "mozhno primerit'?", meaning: "Can I try it on?" },
+  { id: "ru-a2-clothes-small", theme: "Clothes and services", text: "Мне это мало", roman: "mne eto malo", meaning: "It's too small for me", note: "Too big is мне это велико." },
+  { id: "ru-a2-clothes-bigger", theme: "Clothes and services", text: "Есть размер побольше?", roman: "yest' razmer pobol'she?", meaning: "Do you have a bigger size?" },
+  { id: "ru-a2-clothes-colour", theme: "Clothes and services", text: "А другого цвета нет?", roman: "a drugogo tsveta nyet?", meaning: "Don't you have another colour?" },
+  { id: "ru-a2-clothes-return", theme: "Clothes and services", text: "Я хочу вернуть эту куртку", roman: "ya khochu vernut' etu kurtku", meaning: "I want to return this jacket" },
+  { id: "ru-a2-clothes-suits", theme: "Clothes and services", text: "Вам идёт этот цвет", roman: "vam idyot etot tsvet", meaning: "This colour suits you", note: "Идти also means 'to suit', with the person in the dative." },
+  { id: "ru-a2-clothes-money", theme: "Clothes and services", text: "Мне надо поменять деньги", roman: "mne nado pomenyat' den'gi", meaning: "I need to change some money" },
+  { id: "ru-a2-clothes-sim", theme: "Clothes and services", text: "Где можно купить сим-карту?", roman: "gde mozhno kupit' sim-kartu?", meaning: "Where can I buy a SIM card?" },
+
+  // Daily routine
+  { id: "ru-a2-day-up", theme: "Daily routine", text: "Обычно я встаю в семь часов", roman: "obychno ya vstayu v sem' chasov", meaning: "I usually get up at seven o'clock" },
+  { id: "ru-a2-day-car", theme: "Daily routine", text: "Вы ездите на работу на машине?", roman: "vy yezdite na rabotu na mashine?", meaning: "Do you drive to work?", note: "Езжу, ездите: regular trips by transport." },
+  { id: "ru-a2-day-study", theme: "Daily routine", text: "После работы я занимаюсь русским", roman: "posle raboty ya zanimayus' russkim", meaning: "I study Russian after work", note: "Заниматься takes the instrumental: русским, спортом, музыкой." },
+  { id: "ru-a2-day-weekend", theme: "Daily routine", text: "По выходным я отдыхаю", roman: "po vykhodnym ya otdykhayu", meaning: "I rest at weekends", note: "По выходным means 'every weekend'." },
+  { id: "ru-a2-day-late", theme: "Daily routine", text: "Я поздно ложусь спать", roman: "ya pozdno lozhus' spat'", meaning: "I go to bed late" },
+  { id: "ru-a2-day-cook", theme: "Daily routine", text: "Сегодня мы готовим дома", roman: "segodnya my gotovim doma", meaning: "We're cooking at home today" },
+  { id: "ru-a2-day-speak", theme: "Daily routine", text: "Я стараюсь говорить каждый день", roman: "ya starayus' govorit' kazhdyy den'", meaning: "I try to speak every day" },
+
+  // Solving problems at work
+  { id: "ru-a2-job-production", theme: "Solving problems at work", text: "Я занимаюсь производством", roman: "ya zanimayus' proizvodstvom", meaning: "I work in production" },
+  { id: "ru-a2-job-machine", theme: "Solving problems at work", text: "На заводе сломался станок", roman: "na zavode slomalsya stanok", meaning: "A machine broke down at the factory", note: "Станок is a factory machine. Машина usually means a car." },
+  { id: "ru-a2-job-solve", theme: "Solving problems at work", text: "Надо решить эту проблему", roman: "nado reshit' etu problemu", meaning: "We need to solve this problem" },
+  { id: "ru-a2-job-computer", theme: "Solving problems at work", text: "Компьютер не включается", roman: "komp'yuter ne vklyuchayetsya", meaning: "The computer won't turn on" },
+  { id: "ru-a2-job-restart", theme: "Solving problems at work", text: "Попробуйте его перезагрузить", roman: "poprobuyte yego perezagruzit'", meaning: "Try restarting it" },
+  { id: "ru-a2-job-ready", theme: "Solving problems at work", text: "Когда будет готово?", roman: "kogda budet gotovo?", meaning: "When will it be ready?" },
+  { id: "ru-a2-job-moved", theme: "Solving problems at work", text: "Встречу перенесли на пятницу", roman: "vstrechu perenesli na pyatnitsu", meaning: "The meeting has been moved to Friday", note: "Literally 'they moved the meeting'. Russian often leaves out who did it." },
+  { id: "ru-a2-job-discuss", theme: "Solving problems at work", text: "Давайте обсудим это завтра", roman: "davayte obsudim eto zavtra", meaning: "Let's discuss it tomorrow" },
+
+  // People and wishes
+  { id: "ru-a2-people-helped", theme: "People and wishes", text: "Это человек, который мне помог", roman: "eto chelovek, kotoryy mne pomog", meaning: "This is the person who helped me", note: "Который means 'who' or 'which': который for он, которая for она, которые for они." },
+  { id: "ru-a2-people-colleague", theme: "People and wishes", text: "Познакомьтесь, это мой коллега", roman: "poznakom'tes', eto moy kollega", meaning: "Let me introduce my colleague" },
+  { id: "ru-a2-people-look", theme: "People and wishes", text: "Как выглядит ваш брат?", roman: "kak vyglyadit vash brat?", meaning: "What does your brother look like?" },
+  { id: "ru-a2-people-tall", theme: "People and wishes", text: "Он высокий, с тёмными волосами", roman: "on vysokiy, s tyomnymi volosami", meaning: "He's tall, with dark hair" },
+  { id: "ru-a2-people-older", theme: "People and wishes", text: "Она старше меня на два года", roman: "ona starshe menya na dva goda", meaning: "She's two years older than me", note: "After старше, use the genitive (меня) or чем я." },
+  { id: "ru-a2-people-long", theme: "People and wishes", text: "Мы давно знакомы", roman: "my davno znakomy", meaning: "We've known each other for a long time" },
+  { id: "ru-a2-people-birthday", theme: "People and wishes", text: "С днём рождения!", roman: "s dnyom rozhdeniya", meaning: "Happy birthday!", note: "С plus the instrumental, short for 'I congratulate you on…'." },
+  { id: "ru-a2-people-congrats", theme: "People and wishes", text: "Поздравляю вас!", roman: "pozdravlyayu vas", meaning: "Congratulations!" },
+  { id: "ru-a2-people-wish", theme: "People and wishes", text: "Желаю вам здоровья и счастья", roman: "zhelayu vam zdorov'ya i schast'ya", meaning: "I wish you health and happiness", note: "Желать takes the genitive." },
+];
+
+export const dialoguesA2: Dialogue[] = [
+  {
+    id: "ru-a2-weekend",
+    title: "Weekend plans",
+    setting: "Anna calls on Friday evening",
+    lines: [
+      { speaker: "Anna", text: "Привет! Что ты делаешь в субботу?", meaning: "Hi! What are you doing on Saturday?" },
+      { speaker: "Lucius", text: "Утром я занимаюсь русским, а потом свободное время.", meaning: "I study Russian in the morning, and then I have free time." },
+      { speaker: "Anna", text: "Давай пойдём в кино! Новый фильм начинается в пять.", meaning: "Let's go to the cinema! The new film starts at five." },
+      { speaker: "Lucius", text: "Хорошая идея! Где мы встретимся?", meaning: "Good idea! Where shall we meet?" },
+      { speaker: "Anna", text: "Около метро, в половине пятого.", meaning: "Near the metro, at half past four." },
+      { speaker: "Lucius", text: "Договорились! А после фильма можно поужинать.", meaning: "Agreed! And after the film we could have dinner." },
+      { speaker: "Anna", text: "Отлично. Если будет дождь, возьми зонт.", meaning: "Great. If it rains, bring an umbrella." },
+    ],
+    questions: [
+      { q: "What does Lucius do on Saturday morning?", options: ["Works", "Studies Russian", "Goes to the cinema", "Sleeps late"], answer: 1 },
+      { q: "When will they meet?", options: ["4:30", "5:00", "5:30", "4:00"], answer: 0 },
+      { q: "Where will they meet?", options: ["At the cinema", "At a restaurant", "Near the metro", "At Anna's home"], answer: 2 },
+      { q: "What does «Договорились» mean?", options: ["Sorry, I can't", "Agreed", "Say it again", "See you tomorrow"], answer: 1 },
+    ],
+  },
+  {
+    id: "ru-a2-ticket",
+    title: "Buying a train ticket",
+    setting: "The ticket office at a Moscow station",
+    lines: [
+      { speaker: "Lucius", text: "Здравствуйте! Один билет до Казани на завтра, пожалуйста.", meaning: "Hello! One ticket to Kazan for tomorrow, please." },
+      { speaker: "Cashier", text: "Есть поезд утром, в девять, и вечером, в двадцать два часа.", meaning: "There's a train in the morning, at nine, and in the evening, at 10 pm." },
+      { speaker: "Lucius", text: "Лучше вечером. Сколько времени он идёт?", meaning: "The evening is better. How long does it take?" },
+      { speaker: "Cashier", text: "Почти двенадцать часов. Туда и обратно?", meaning: "Almost twelve hours. There and back?" },
+      { speaker: "Lucius", text: "Нет, только туда. Есть нижнее место?", meaning: "No, just one way. Is there a lower berth?" },
+      { speaker: "Cashier", text: "Да, есть. Ваш паспорт, пожалуйста.", meaning: "Yes, there is. Your passport, please." },
+      { speaker: "Lucius", text: "Вот, пожалуйста. А с какой платформы отправляется поезд?", meaning: "Here you are. And which platform does the train leave from?" },
+      { speaker: "Cashier", text: "Со второй. Но завтра посмотрите на табло.", meaning: "From the second. But check the board tomorrow." },
+    ],
+    questions: [
+      { q: "Which train does Lucius choose?", options: ["9 am", "Noon", "10 pm", "2 am"], answer: 2 },
+      { q: "What kind of ticket is it?", options: ["Return", "One way", "Two tickets", "A day pass"], answer: 1 },
+      { q: "What does Lucius ask for?", options: ["A lower berth", "A window seat", "A cheaper ticket", "Breakfast"], answer: 0 },
+      { q: "What does the cashier need to see?", options: ["A bank card", "A hotel booking", "A phone", "A passport"], answer: 3 },
+    ],
+  },
+  {
+    id: "ru-a2-hotel",
+    title: "Checking in",
+    setting: "A hotel in Kazan",
+    lines: [
+      { speaker: "Receptionist", text: "Добрый день! Чем могу помочь?", meaning: "Good afternoon! How can I help?" },
+      { speaker: "Lucius", text: "Здравствуйте! У меня забронирован номер на три ночи.", meaning: "Hello! I have a room booked for three nights." },
+      { speaker: "Receptionist", text: "Да, вижу. Ваш номер на пятом этаже. Вот ключ.", meaning: "Yes, I see it. Your room is on the fifth floor. Here's the key." },
+      { speaker: "Lucius", text: "Спасибо. Во сколько завтрак?", meaning: "Thank you. What time is breakfast?" },
+      { speaker: "Receptionist", text: "С семи до десяти, в ресторане на первом этаже.", meaning: "From seven to ten, in the restaurant on the first floor." },
+      { speaker: "Lucius", text: "Извините, в номере не работает душ.", meaning: "Excuse me, the shower in my room doesn't work." },
+      { speaker: "Receptionist", text: "Простите! Мы дадим вам другой номер, на третьем этаже.", meaning: "I'm sorry! We'll give you another room, on the third floor." },
+    ],
+    questions: [
+      { q: "How long is Lucius staying?", options: ["One night", "Two nights", "Three nights", "Five nights"], answer: 2 },
+      { q: "When does breakfast end?", options: ["At seven", "At ten", "At nine", "At eleven"], answer: 1 },
+      { q: "What is wrong with the room?", options: ["It's cold", "The key doesn't work", "It's noisy", "The shower doesn't work"], answer: 3 },
+      { q: "Where is the new room?", options: ["First floor", "Third floor", "Fifth floor", "Another hotel"], answer: 1 },
+    ],
+  },
+  {
+    id: "ru-a2-doctor",
+    title: "At the doctor's",
+    setting: "A clinic",
+    lines: [
+      { speaker: "Doctor", text: "Здравствуйте! Что случилось?", meaning: "Hello! What's happened?" },
+      { speaker: "Lucius", text: "Я плохо себя чувствую. У меня болит горло.", meaning: "I don't feel well. I have a sore throat." },
+      { speaker: "Doctor", text: "Давно?", meaning: "For long?" },
+      { speaker: "Lucius", text: "Уже три дня. А вчера была температура.", meaning: "For three days now. And yesterday I had a fever." },
+      { speaker: "Doctor", text: "У вас есть аллергия на лекарства?", meaning: "Are you allergic to any medicines?" },
+      { speaker: "Lucius", text: "Нет.", meaning: "No." },
+      { speaker: "Doctor", text: "Принимайте это лекарство два раза в день после еды.", meaning: "Take this medicine twice a day after meals." },
+      { speaker: "Lucius", text: "А на работу можно?", meaning: "And can I go to work?" },
+      { speaker: "Doctor", text: "Нет, вам нужно отдыхать дома до понедельника.", meaning: "No, you need to rest at home until Monday." },
+    ],
+    questions: [
+      { q: "What hurts?", options: ["Lucius's head", "Lucius's throat", "Lucius's tooth", "Lucius's stomach"], answer: 1 },
+      { q: "How long has it hurt?", options: ["Since yesterday", "Two days", "Three days", "A week"], answer: 2 },
+      { q: "How often should Lucius take the medicine?", options: ["Once a day", "Twice a day", "Three times a day", "Only at night"], answer: 1 },
+      { q: "What does the doctor say about work?", options: ["Go tomorrow", "Work from home", "Rest at home until Monday", "Work half days"], answer: 2 },
+    ],
+  },
+  {
+    id: "ru-a2-trip",
+    title: "How was the trip?",
+    setting: "Lunch with Dmitry, a colleague",
+    lines: [
+      { speaker: "Dmitry", text: "Ну, как поездка в Петербург?", meaning: "So, how was the trip to St Petersburg?" },
+      { speaker: "Lucius", text: "Мне очень понравилось! Мы были там четыре дня.", meaning: "I really liked it! We were there for four days." },
+      { speaker: "Dmitry", text: "И что вы видели?", meaning: "And what did you see?" },
+      { speaker: "Lucius", text: "Мы ходили в Эрмитаж, гуляли по городу и ездили в Петергоф.", meaning: "We went to the Hermitage, walked around the city and went out to Peterhof." },
+      { speaker: "Dmitry", text: "А погода?", meaning: "And the weather?" },
+      { speaker: "Lucius", text: "Два дня шёл дождь, но потом было солнце.", meaning: "It rained for two days, but then it was sunny." },
+      { speaker: "Dmitry", text: "По-моему, Петербург красивее, чем Москва.", meaning: "I think St Petersburg is more beautiful than Moscow." },
+      { speaker: "Lucius", text: "Да, но в Москве удобнее метро!", meaning: "Yes, but the metro is more convenient in Moscow!" },
+    ],
+    questions: [
+      { q: "How long was the trip?", options: ["Two days", "Three days", "Four days", "A week"], answer: 2 },
+      { q: "What was the weather like?", options: ["Rain all the time", "Rain, then sun", "Snow", "Sun, then rain"], answer: 1 },
+      { q: "What does Dmitry think?", options: ["Moscow is more beautiful", "St Petersburg is more beautiful", "Both are the same", "He has never been there"], answer: 1 },
+      { q: "What does Lucius prefer in Moscow?", options: ["The weather", "The museums", "The food", "The metro"], answer: 3 },
+    ],
+  },
+  {
+    id: "ru-a2-jacket",
+    title: "Exchanging a jacket",
+    setting: "A clothes shop",
+    lines: [
+      { speaker: "Lucius", text: "Здравствуйте! Я хочу вернуть эту куртку. Мне она мала.", meaning: "Hello! I want to return this jacket. It's too small for me." },
+      { speaker: "Assistant", text: "Понятно. А чек у вас есть?", meaning: "I see. Do you have the receipt?" },
+      { speaker: "Lucius", text: "Да, вот он. А есть размер побольше?", meaning: "Yes, here it is. Do you have a bigger size?" },
+      { speaker: "Assistant", text: "Такой чёрной уже нет. Есть синяя и зелёная.", meaning: "There are no more black ones like this. There's a blue one and a green one." },
+      { speaker: "Lucius", text: "Можно примерить синюю?", meaning: "Can I try on the blue one?" },
+      { speaker: "Assistant", text: "Конечно. Вам очень идёт этот цвет!", meaning: "Of course. This colour really suits you!" },
+      { speaker: "Lucius", text: "Спасибо! Да, эта куртка лучше. А сколько она стоит?", meaning: "Thank you! Yes, this jacket is better. How much is it?" },
+      { speaker: "Assistant", text: "Она дешевле. Мы вернём вам пятьсот рублей.", meaning: "It's cheaper. We'll give you 500 roubles back." },
+    ],
+    questions: [
+      { q: "What is wrong with the first jacket?", options: ["It's too big", "It's too small", "It's too expensive", "It's torn"], answer: 1 },
+      { q: "Which jacket does Lucius try on?", options: ["The black one", "The green one", "The blue one", "The red one"], answer: 2 },
+      { q: "How does the price compare?", options: ["The new one is cheaper", "The new one costs more", "They cost the same", "The new one is free"], answer: 0 },
+    ],
+  },
+  {
+    id: "ru-a2-factory",
+    title: "A problem at the factory",
+    setting: "A phone call at work",
+    lines: [
+      { speaker: "Olga", text: "Алло, это Ольга. У нас проблема.", meaning: "Hello, this is Olga. We have a problem." },
+      { speaker: "Lucius", text: "Что случилось?", meaning: "What's happened?" },
+      { speaker: "Olga", text: "Сломался новый станок, который мы купили в мае.", meaning: "The new machine that we bought in May has broken down." },
+      { speaker: "Lucius", text: "Понятно. Компьютер включается?", meaning: "I see. Does the computer turn on?" },
+      { speaker: "Olga", text: "Да, но программа не работает.", meaning: "Yes, but the program doesn't work." },
+      { speaker: "Lucius", text: "Попробуйте его перезагрузить.", meaning: "Try restarting it." },
+      { speaker: "Olga", text: "Сейчас. О, работает! Спасибо большое!", meaning: "One moment. Oh, it works! Thank you very much!" },
+      { speaker: "Lucius", text: "Не за что. Если проблема будет ещё раз, позвоните мне.", meaning: "You're welcome. If the problem comes back, call me." },
+    ],
+    questions: [
+      { q: "What broke down?", options: ["A car", "A new factory machine", "The phone", "The lights"], answer: 1 },
+      { q: "When did they buy it?", options: ["Yesterday", "In March", "In May", "Last year"], answer: 2 },
+      { q: "What fixed it?", options: ["Restarting the computer", "A new part", "Calling a technician", "Nothing yet"], answer: 0 },
+      { q: "What does «Не за что» mean here?", options: ["For nothing at all", "You're welcome", "Not now", "I don't know why"], answer: 1 },
+    ],
+  },
+  {
+    id: "ru-a2-birthday",
+    title: "Anna's birthday",
+    setting: "Anna's flat",
+    lines: [
+      { speaker: "Lucius", text: "Анна, с днём рождения! Желаю тебе здоровья и счастья!", meaning: "Happy birthday, Anna! I wish you health and happiness!" },
+      { speaker: "Anna", text: "Спасибо! Какие красивые цветы! Проходи, пожалуйста.", meaning: "Thank you! What beautiful flowers! Come in, please." },
+      { speaker: "Lucius", text: "А кто этот высокий человек с бородой?", meaning: "Who is that tall man with the beard?" },
+      { speaker: "Anna", text: "Это мой брат Игорь, о котором я тебе рассказывала. Он старше меня на пять лет.", meaning: "That's my brother Igor, the one I told you about. He's five years older than me." },
+      { speaker: "Lucius", text: "Он тоже учитель?", meaning: "Is he a teacher too?" },
+      { speaker: "Anna", text: "Нет, он работает поваром. Весь этот стол приготовил он!", meaning: "No, he works as a cook. He made everything on this table!" },
+      { speaker: "Lucius", text: "Как вкусно! А это не острое?", meaning: "How tasty! And this isn't spicy, is it?" },
+      { speaker: "Anna", text: "Нет, я сказала ему, что ты не любишь острое.", meaning: "No, I told him that you don't like spicy food." },
+    ],
+    questions: [
+      { q: "What did Lucius bring?", options: ["A cake", "A book", "Flowers", "Tea"], answer: 2 },
+      { q: "Who is Igor?", options: ["Anna's colleague", "Anna's older brother", "Anna's younger brother", "Anna's husband"], answer: 1 },
+      { q: "What is Igor's job?", options: ["Teacher", "Engineer", "Doctor", "Cook"], answer: 3 },
+      { q: "Why isn't the food spicy?", options: ["Anna told Igor Lucius doesn't like it", "Igor doesn't like it", "The shop was closed", "Igor forgot the pepper"], answer: 0 },
+    ],
+  },
+];

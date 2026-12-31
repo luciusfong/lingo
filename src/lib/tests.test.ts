@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { languageList, languages } from "../data";
-import { levelTests } from "../data/tests";
+import { atLevel, languageList, languages, levelsOf } from "../data";
+import { levelTests, testFor } from "../data/tests";
 import type { LangProgress } from "./progress";
 import {
   buildCheck, clock, countText, drawGroups, markGroups, markTicks, overall, questionCount, recordSection, startSection, studyNext, themesOf, tooClose,
@@ -13,8 +13,9 @@ function rng(seed: number) {
 const result = (best: number, missed = {}): SectionResult => ({ best, last: best, day: "2026-12-30", missed });
 const progress = { tests: {}, checks: {} } as LangProgress;
 
-describe.each(languageList.map((l) => [l.name, l.code] as const))("%s test content", (_, code) => {
-  const test = levelTests[code];
+const courses = languageList.flatMap((l) => levelsOf(l).map((level) => [`${l.name} ${level}`, l.code, level] as const));
+describe.each(courses)("%s test content", (_, code, level) => {
+  const test = testFor(code, level);
   const sections = test?.sections ?? [];
   const groups = sections.flatMap((s) => (s.kind === "choice" ? s.groups : []));
   it("has unique ids", () => {
@@ -48,7 +49,7 @@ describe.each(languageList.map((l) => [l.name, l.code] as const))("%s test conte
       }
   });
   it("builds a fair check for every topic", () => {
-    const lang = languages[code];
+    const lang = atLevel(languages[code], level);
     for (const theme of themesOf(lang))
       for (let seed = 1; seed < 40; seed++) {
         const check = buildCheck(lang, theme, rng(seed));
@@ -61,6 +62,19 @@ describe.each(languageList.map((l) => [l.name, l.code] as const))("%s test conte
           expect(new Set(g.questions[0].options).size, g.id).toBe(4);
         }
       }
+  });
+});
+
+describe("levels", () => {
+  it("keeps Russian A1 and A2 apart", () => {
+    const [a1, a2] = [atLevel(languages.ru, "A1"), atLevel(languages.ru, "A2")];
+    expect(levelsOf(languages.ru)).toEqual(["A1", "A2"]);
+    expect(levelsOf(languages.ko)).toEqual(["A1"]);
+    expect(a1.phrases.length + a2.phrases.length).toBe(languages.ru.phrases.length);
+    // Results are saved by topic, part and question, so none may be shared.
+    expect(themesOf(a1).filter((t) => themesOf(a2).includes(t))).toEqual([]);
+    const ids = (["A1", "A2"] as const).flatMap((l) => testFor("ru", l)!.sections.map((s) => s.id));
+    expect(new Set(ids).size).toBe(ids.length);
   });
 });
 

@@ -44,6 +44,8 @@ export interface ChoiceSection extends SectionBase {
 export interface WritingSection extends SectionBase {
   kind: "writing";
   task: string;
+  /** A text to read first and retell. */
+  source?: string;
   points: string[];
   minSentences: number;
   minQuestions: number;
@@ -57,6 +59,8 @@ export interface SpeakingTask {
   prompt: string;
   /** A line to reply to, played aloud. */
   cue?: string;
+  /** A text to read first and retell. */
+  source?: string;
   sample: string;
 }
 

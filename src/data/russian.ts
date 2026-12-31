@@ -1,3 +1,4 @@
+import { dialoguesA2, phrasesA2 } from "./russian-a2";
 import type { Language } from "./types";
 
 export const russian: Language = {
@@ -88,6 +89,7 @@ export const russian: Language = {
     { id: "ru-cold", theme: "Feelings and weather", text: "Очень холодно", roman: "ochen' kholodno", meaning: "It's very cold", note: "Coming from Malaysia, you'll say this a lot in winter." },
     { id: "ru-hot", theme: "Feelings and weather", text: "Жарко", roman: "zharko", meaning: "It's hot" },
     { id: "ru-like", theme: "Feelings and weather", text: "Мне нравится", roman: "mne nravitsya", meaning: "I like it" },
+    ...phrasesA2.map((p) => ({ ...p, level: "A2" as const })),
   ],
   letters: [
     { group: "Look and sound familiar", char: "А", sound: "a", example: "мама", exampleMeaning: "mum" },
@@ -270,5 +272,6 @@ export const russian: Language = {
         { q: "What does «С удовольствием» mean?", options: ["No, thanks", "With pleasure", "Maybe later", "I'm cold"], answer: 1 },
       ],
     },
+    ...dialoguesA2.map((d) => ({ ...d, level: "A2" as const })),
   ],
 };

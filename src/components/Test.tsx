@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ModuleProps, MicIcon, SpeakerIcon, say } from "./common";
-import { levelTests, type SpeakingSection, type TestSection, type WritingSection } from "../data/tests";
+import { testFor, type LevelTest, type SpeakingSection, type TestSection, type WritingSection } from "../data/tests";
+import type { LangCode, Level } from "../data";
 import { selfRecordingSupported, startRecording, stopSpeaking, type Recording } from "../lib/speech";
 import { dayKey } from "../lib/review";
 import {
@@ -41,34 +42,36 @@ interface Attempt {
   ticks: boolean[];
 }
 
-const storeKey = (code: string) => `lingo.test.${code}`;
+// A1 keeps the key it had before there were levels.
+const storeKey = (code: LangCode, level: Level) => `lingo.test.${code}${level === "A1" ? "" : `.${level}`}`;
 
-function loadAttempt(code: string): Attempt | null {
+function loadAttempt(code: LangCode, level: Level): Attempt | null {
   try {
-    const a = JSON.parse(localStorage.getItem(storeKey(code)) ?? "null") as Attempt | null;
+    const a = JSON.parse(localStorage.getItem(storeKey(code, level)) ?? "null") as Attempt | null;
     if (!a) return null;
     // The section may have changed or gone in an app update.
-    if (a.kind === "section" && !levelTests[code as keyof typeof levelTests]?.sections.some((s) => s.id === a.id)) return null;
+    if (a.kind === "section" && !testFor(code, level)?.sections.some((s) => s.id === a.id)) return null;
     return a;
   } catch {
     return null;
   }
 }
 
-export function Test({ lang, voice, progress, update }: ModuleProps) {
-  const test = levelTests[lang.code];
-  const [attempt, setAttempt] = useState<Attempt | null>(() => loadAttempt(lang.code));
+/** `lang` holds only the phrases of `level`. */
+export function Test({ lang, level, voice, progress, update }: ModuleProps & { level: Level }) {
+  const test = testFor(lang.code, level);
+  const [attempt, setAttempt] = useState<Attempt | null>(() => loadAttempt(lang.code, level));
   const top = useRef<HTMLDivElement>(null);
   const section = attempt?.kind === "section" ? test?.sections.find((s) => s.id === attempt.id) : undefined;
 
   useEffect(() => {
     try {
-      if (attempt && attempt.stage !== "done") localStorage.setItem(storeKey(lang.code), JSON.stringify(attempt));
-      else localStorage.removeItem(storeKey(lang.code));
+      if (attempt && attempt.stage !== "done") localStorage.setItem(storeKey(lang.code, level), JSON.stringify(attempt));
+      else localStorage.removeItem(storeKey(lang.code, level));
     } catch {
       /* storage unavailable */
     }
-  }, [attempt, lang.code]);
+  }, [attempt, lang.code, level]);
 
   useEffect(() => () => stopSpeaking(), []);
 
@@ -107,7 +110,7 @@ export function Test({ lang, voice, progress, update }: ModuleProps) {
   }
 
   if (!attempt)
-    return <Menu {...{ lang, voice, progress, update }} onPart={startPart} onCheck={startCheck} />;
+    return <Menu {...{ lang, test, voice, progress, update }} onPart={startPart} onCheck={startCheck} />;
 
   const title = section?.title ?? attempt.id;
   const items = section?.kind === "writing" ? section.checklist : section?.kind === "speaking" ? section.tasks : null;
@@ -161,8 +164,7 @@ export function Test({ lang, voice, progress, update }: ModuleProps) {
   );
 }
 
-function Menu({ lang, progress, onPart, onCheck }: ModuleProps & { onPart: (s: TestSection) => void; onCheck: (theme: string) => void }) {
-  const test = levelTests[lang.code];
+function Menu({ lang, test, progress, onPart, onCheck }: ModuleProps & { test: LevelTest | undefined; onPart: (s: TestSection) => void; onCheck: (theme: string) => void }) {
   const next = test ? studyNext(test, progress.tests) : [];
   const pass = test?.scoring.kind === "each" ? test.scoring.pass : null;
   return (
@@ -479,6 +481,11 @@ function Writing({ lang, section, attempt, change, onFinish, onMarked }: SelfMar
   return (
     <>
       <p className="test-prompt">{section.task}</p>
+      {section.source && (
+        <p className="test-text" lang={lang.bcp47}>
+          {section.source}
+        </p>
+      )}
       <ul className="test-points">
         {section.points.map((p) => (
           <li key={p}>{p}</li>
@@ -590,6 +597,11 @@ function Speaking({ lang, voice, section, attempt, change, onFinish, onMarked }:
             <p className="test-prompt">
               {i + 1}. {t.prompt}
             </p>
+            {t.source && (
+              <p className="test-text" lang={lang.bcp47}>
+                {t.source}
+              </p>
+            )}
             {t.cue && (
               <div className="controls controls-left">
                 <button className="btn" disabled={!!rec} onClick={() => say(lang, voice, t.cue!)}>
